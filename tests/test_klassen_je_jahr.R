@@ -1,0 +1,64 @@
+# Aufruf aus dem Repo-Verzeichnis: Rscript tests/test_klassen_je_jahr.R. Mit SICR_TEST=pflicht ist ein fehlendes sicr ein Fehler.
+source("R/klassen_tail.R"); source("R/klassen_je_jahr.R"); source("analyse/welt_aktuar7.R")
+ok <- function(x, text) { if (!isTRUE(x)) stop("FEHLER: ", text, call. = FALSE); cat("ok:", text, "\n") }
+fehlt <- function(x) inherits(try(x, silent = TRUE), "try-error")
+set.seed(1); W <- welt("linear"); b <- bestand(W, 20); r <- b$rows; cl <- b$claims; s <- 13; T <- 50
+
+# 1. gleiche Grenzen = sicr_be()
+for (rc in list(1, c(1, 2e5, 4e5, 7e5, 1.4e6), as.numeric(classes_optimal(r$R, 12, .5)))) for (ss in c(3, 13, 17)) {
+   x <- be_je_schaden(klassen_be(r, klassen_fest(rc, ss), T, 1.03), cl); y <- be_per_claim(sicr_be(r, rc, ss, T, 1.03), cl)
+   ok(max(abs(x - y)) < 1e-9 * max(y), paste("gleiche Grenzen = sicr_be, K =", length(rc), "s =", ss)) }
+w <- claim_weights(r); rc <- c(1, 2e5, 1e6)
+ok(all.equal(klassen_be(r, klassen_fest(rc, s), T, 1.03, w)$V, sicr_be(r, rc, s, T, 1.03, w)$V), "ebenso mit Bootstrap-Gewichten")
+
+# 2. leere Pools: gleiche Grenzen = sicr, sonst Mitte der bisherigen Klasse
+l <- r[!(r$d %in% c(4, 7) & r$R > 7e5) & !(r$d >= s & r$R > 1.4e6), ]; rc <- c(1, 2e5, 7e5, 1.4e6)
+for (art in c("mitte", "nummer")) ok(all.equal(klassen_be(l, klassen_fest(rc, s), T, 1.03, leer = art)$V, sicr_be(l, rc, s, T, 1.03)$V), paste("leere Pools bei festen Grenzen wie sicr:", art))
+ok(identical(folgeklasse(c(1, 100, 10000), c(1, 500, 2000, 1e6)), c(0L, 1L, 2L, 4L)), "folgeklasse: Mitte 10 -> 1, 1000 -> 2, oberste -> oberste")
+q <- data.frame(id = 1:2, d = c(2, 4), R = c(1000, 1000), Z = c(10, 7), X = c(1000, 1000))     # Jahr 3 leer, Reserve 1000 ist im Jahr 3 Klasse 2, im Jahr 4 Klasse 1
+G <- list(NULL, c(1, 500), c(1, 500, 2000), c(1, 5000)); f <- klassen_be(q, G, 4)
+ok(all.equal(be_je_schaden(f, data.frame(d = 1, R = 1000)), 17), "leerer Pool, Regel mitte: von Hand 10 + 0 + 7")
+ok(all.equal(be_je_schaden(klassen_be(q, G, 4, leer = "nummer"), data.frame(d = 1, R = 1000)), 10), "Regel nummer: von Hand 10 + 0 + 0")
+
+# 3. rechteckige Übergänge von Hand
+q <- data.frame(id = 1:4, d = c(2, 2, 3, 3), R = c(100, 100, 100, 900), Z = c(10, 30, 5, 50), X = c(100, 900, 0, 0))
+ok(all.equal(be_je_schaden(klassen_be(q, list(NULL, 1, c(1, 500)), 3), data.frame(d = 1, R = 100)), 20 + (5 + 50) / 2), "K_2 = 1, K_3 = 2 von Hand")
+
+# 4. Summe hängt bei geschlossenem Pool nicht an den Klassen, auch nicht je Jahr (Satz 3 im Paper)
+g <- do.call(rbind, lapply(2:s, function(y) { x <- r[r$d == 2, ][1:200, ]; x$id <- 1:200; x$d <- y; x }))
+for (y in 3:s) g$R[g$d == y] <- g$X[g$d == y - 1] <- g$R[g$d == y - 1] * rep(c(.5, 1, 1.3, 0), 50); g$Z <- .1 * g$R + 5
+summe <- function(G) sum(be_je_schaden(klassen_be(g, G, s), data.frame(d = 1, R = g$R[g$d == 2])))
+wild <- c(list(NULL), lapply(2:s, function(y) c(1, sort(runif(sample(1:6, 1), 1e4, 1e6)))))
+ok(abs(summe(wild) / summe(klassen_fest(1, s)) - 1) < 1e-9, "geschlossener Pool: Summe für beliebige Klassen je Jahr gleich")
+
+# 5. Einteilungen: gültig, Mindestbesetzung eingehalten
+for (n in c(5, 20)) for (l in c(0, .5)) { a <- optimale_grenzen(r$R, 9, l, n, 300); b0 <- attr(classes_optimal(r$R, 9, l, n), "alle")
+   ok(isTRUE(all.equal(a, b0)), paste("optimale_grenzen = classes_optimal aus aktuar7, min_n =", n, "lambda =", l)) }
+G <- list(skaliert = klassen_skaliert(r, 7, s, T), quantil = klassen_quantil(r, 7, s, T), volumen = klassen_volumen(r, 7, s, T),
+          frei = klassen_block(r, 7, s, T, 2:s), tail = klassen_block(r, 7, s, T, c(s - 1, s), 5), glatt = klassen_glatt(r, 7, s, T))
+for (g in names(G)) { pruefe_klassen(G[[g]], s); n <- klassen_be(r, G[[g]], T)$n
+   if (g != "tail") ok(all(sapply(2:s, function(y) min(n[1 + seq_along(G[[g]][[y]]), y])) >= 5), paste(g, ": mindestens 5 Zeilen je Klasse und Jahr")) }
+f <- as.numeric(classes_optimal(r$R[r$d <= T], 7, .5, 5))
+ok(all.equal(klassen_block(r, 7, s, T, s)[[2]], f), "ein einziger Block = feste optimale Grenzen")
+f <- as.numeric(classes_optimal(r$R[r$d <= T], 7, .5)); ok(all.equal(klassen_skaliert(r, 7, s, T, 0, 0), klassen_fest(f, s)), "skaliert mit theta = 0 = feste Grenzen")
+ok(fehlt(klassen_be(r, list(NULL, c(1, 5, 3), 1), T)) && fehlt(klassen_be(r, list(NULL, 2, 1), T)), "ungültige Grenzen brechen ab")
+a <- quote_be(r, 17, T, 1.03); ok(abs(sum(cl$R * a[pmin(cl$d, T)]) / sum(cl$v) - 1) < .25, "quote_be liegt in der Größenordnung der Wahrheit")
+
+# 6. unverändertes sicr 1.1.1 mit überschriebenen Klassennummern
+da <- requireNamespace("sicr", quietly = TRUE)
+if (!da && Sys.getenv("SICR_TEST") == "pflicht") stop("sicr ist nicht installiert")
+if (!da) cat("ÜBERSPRUNGEN: Abgleich mit sicr, das Paket ist nicht installiert\n")
+if (da) {
+   source("analyse/daten.R"); alle <- current_claims(ecd, last, first); ra <- pool_rows(ecd, years); h <- generate_history_per_claim(ecd, "Cl_payment_cal", first, last)
+   rechne <- function(G, name) {
+      T <- 50; s <- length(G); e <- klassen_in_sicr(ecd, G); l <- generate_claims_list(e, first, last)
+      p <- generate_pools(e, G[[which.max(lengths(G))]], years, s, T, -Inf, Inf, pool_of_annuities_xmpl)
+      v <- sum(be_je_schaden(klassen_be(ra, G, T, growth, leer = "nummer"), alle, level))
+      y <- vapply(1:20, function(i) sum(sicr(large_claims_list = l, first_orig_year = first, last_orig_year = last, pools = p, indices = indices_xmpl,
+         history = h, progress = FALSE, summary = FALSE, n = 10, seed = i)[, , "Claim_payments"][l$Claim_id, ]), 0)
+      z <- (mean(y) - v) / (sd(y) / sqrt(20)); cat(name, ": sicr", mean(y) / 1e6, "exakt", v / 1e6, "z =", z, "\n"); ok(abs(z) < 3, paste("sicr 1.1.1 =", name)) }
+   fak <- seq(1.6, .5, length.out = 16)
+   rechne(c(list(NULL), lapply(fak, function(f) c(1, rc_vig[-1] * f))), "5 Klassen, Grenzen je Jahr skaliert, s = 17")
+   rechne(c(list(NULL), lapply(2:13, function(y) if (y < 5) c(1, 5e5) else if (y < 9) c(1, 1e5, 3e5, 6e5, 1.2e6, 2e6) else c(1, 1e5, 8e5))), "K_d = 2, 6, 3, s = 13")
+}
+cat("alle Tests bestanden\n")
