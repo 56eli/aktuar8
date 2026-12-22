@@ -1,7 +1,7 @@
 # Beispieldaten: Best Estimate mit Bootstrap (Grenzen je Ziehung neu), Rückvergleich, Stabilität, Abhängigkeit der Zahlung von der Höhe.
-# Aufruf: Rscript analyse/beispiel.R [bootstrap|rueck|stabil|hoehe], ohne Angabe alles. Schreibt beispiel_*.csv
+# Aufruf: Rscript analyse/beispiel.R [bootstrap|rueck|stabil|hoehe|sonder], ohne Angabe alles. Schreibt beispiel_*.csv
 source("analyse/varianten.R"); source("analyse/daten.R"); E <- "analyse/ergebnisse/"
-was <- commandArgs(TRUE); if (!length(was)) was <- c("bootstrap", "rueck", "stabil", "hoehe")
+was <- commandArgs(TRUE); if (!length(was)) was <- c("bootstrap", "rueck", "stabil", "hoehe", "sonder")
 aus <- function(x, n) { i <- vapply(x, is.double, NA); x[i] <- lapply(x[i], signif, 6); write.csv(x, paste0(E, n, ".csv"), row.names = FALSE); cat("\n", n, "\n"); print(x, digits = 3) }
 nam <- c("festK", "festmin", "tail", "block", "quantil", "volumen", "frei", "glatt", "skaliert", "Kd")
 alle_v <- function(r, K, s, min_n = 5) c(varianten(r[r$d <= TT, ], K, s, NULL, min_n)[nam], list(fest5 = klassen_fest(rc_vig, s), fest7 = klassen_fest(c(1, 20001, 80001, 200001, 370001, 700001, 1440001), s)))
@@ -63,4 +63,11 @@ if ("hoehe" %in% was) {
    y <- data.frame(quelle = "Beispieldaten", groesse = rownames(bs), b = b1(rows), se = apply(bs, 1, sd), row.names = NULL)
    for (n in c("A", "B", "C", "D")) { set.seed(5); v <- b1(neuer_bestand(neue_welt(n), 300)$rows); y <- rbind(y, data.frame(quelle = paste("Welt", n), groesse = names(v), b = v, se = NA, row.names = NULL)) }
    aus(y, "beispiel_hoehe")
+}
+
+if ("sonder" %in% was) {
+   # Sonderschäden in den Pools oder nicht (im Bestand nie), 7 Klassen
+   rs <- pool_rows(ecd, years); x <- do.call(rbind, lapply(c(13, 17), function(s) do.call(rbind, lapply(c(ohne = "ohne", mit = "mit"), function(a) { r <- if (a == "mit") rs else rows; G <- alle_v(r, 7, s)
+      do.call(rbind, lapply(names(G), function(n) { v <- be_je_schaden(klassen_be(r, G[[n]], TT, growth), claims, level) / 1e6; data.frame(s, sonderschaeden_im_pool = a, variante = n, be = sum(v), gross = sum(v[top]), row.names = NULL) })) }))))
+   aus(x, "beispiel_sonder")
 }
