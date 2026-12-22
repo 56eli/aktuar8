@@ -90,6 +90,7 @@ klassen_in_sicr <- function(extended_claims_data, G) {
    e <- extended_claims_data; d <- e$Dev_year_since_large; i <- which(d >= 1); pruefe_klassen(G, length(G))
    e$Entry_reserve_class[i] <- ifelse(d[i] >= 2, klasse_im_jahr(e$Ind_entry_cl_reserve[i], pmax(d[i], 2), G), e$Entry_reserve_class[i])
    e$Exit_reserve_class[i] <- klasse_im_jahr(e$Ind_cl_reserve[i], d[i] + 1L, G)
+   attr(e, "reserve_classes") <- G[[which.max(lengths(G))]]      # wie bei generate_pools(), sonst warnt sicr()
    e
 }
 
@@ -112,11 +113,11 @@ optimale_grenzen <- function(reserves, K, lambda = .5, min_n = 20, grid = if (le
    r <- sort(reserves[reserves >= 1]); N <- length(r); if (N < 2 * min_n || r[1] == r[N]) return(list(1))
    br <- unique(findInterval(exp(seq(log(r[1]), log(r[N]), length.out = grid + 1)), r))
    ends <- unique(c(br[br >= 1 & br < N], N)); G <- length(ends); w <- r^(-2 * lambda)
-   S <- function(x) c(0, cumsum(x)[ends]); d <- function(z) outer(-z[seq_len(G)], z[-1], `+`)      # [a, b] = Summe der Blöcke a..b
-   A0 <- d(S(w)); A1 <- d(S(w * r)); C <- pmax(d(S(w * r^2)) - A1^2 / A0, 0); C[d(c(0, ends)) < min_n | lower.tri(C)] <- Inf
-   L <- C[1, ]; from <- matrix(NA_integer_, K, G); alle <- list(1)
+   S <- function(x) c(0, cumsum(x)[ends]); d <- function(z) outer(z[-1], z[seq_len(G)], `-`)       # [b, a] = Summe der Blöcke a..b
+   A0 <- d(S(w)); A1 <- d(S(w * r)); C <- pmax(d(S(w * r^2)) - A1^2 / A0, 0); C[d(c(0, ends)) < min_n | upper.tri(C)] <- Inf
+   L <- C[, 1]; from <- matrix(NA_integer_, K, G); alle <- list(1)
    for (k in seq_len(K)[-1]) {
-      M <- c(Inf, L[-G]) + C; i <- max.col(-t(pmin(M, 1e300)), "first"); L <- M[cbind(i, seq_len(G))]; from[k, ] <- i
+      M <- C + rep(c(Inf, L[-G]), each = G); i <- max.col(-M, "first"); L <- M[cbind(seq_len(G), i)]; from[k, ] <- i
       if (!is.finite(L[G])) break
       g <- numeric(0); b <- G; for (q in k:2) { a <- from[q, b]; g <- c(mean(r[ends[a - 1] + 0:1]), g); b <- a - 1L }
       alle[[k]] <- c(1, g)
@@ -127,7 +128,8 @@ nimm <- function(alle, K) alle[[min(K, length(alle))]]
 
 # offene Reserven je Jahr 2..s (s = ganzer Tail)
 reserven_je_jahr <- function(rows, s, end_of_tail) {
-   i <- rows$R >= 1 & rows$d <= end_of_tail; split(rows$R[i], factor(pmin(rows$d[i], s), 2:s))
+   i <- rows$R >= 1 & rows$d <= end_of_tail
+   split(rows$R[i], structure(as.integer(pmin(rows$d[i], s)) - 1L, levels = as.character(2:s), class = "factor"))
 }
 
 # Median je Jahr, geglättet: ln Median als quadratisches Polynom in ln d, gewichtet mit der Zeilenzahl

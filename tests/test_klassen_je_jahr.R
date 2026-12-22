@@ -52,8 +52,9 @@ if (da) {
    source("analyse/daten.R"); alle <- current_claims(ecd, last, first); ra <- pool_rows(ecd, years); h <- generate_history_per_claim(ecd, "Cl_payment_cal", first, last)
    rechne <- function(G, name) {
       T <- 50; s <- length(G); e <- klassen_in_sicr(ecd, G); l <- generate_claims_list(e, first, last)
-      p <- generate_pools(e, G[[which.max(lengths(G))]], years, s, T, -Inf, Inf, pool_of_annuities_xmpl)
+      p <- generate_pools(e, attr(e, "reserve_classes"), years, s, T, -Inf, Inf, pool_of_annuities_xmpl)
       v <- sum(be_je_schaden(klassen_be(ra, G, T, growth, leer = "nummer"), alle, level))
+      options(warn = 2); on.exit(options(warn = 0))                       # sicr() darf nicht warnen: Klassen von Pools und Bestand passen zusammen
       y <- vapply(1:20, function(i) sum(sicr(large_claims_list = l, first_orig_year = first, last_orig_year = last, pools = p, indices = indices_xmpl,
          history = h, progress = FALSE, summary = FALSE, n = 10, seed = i)[, , "Claim_payments"][l$Claim_id, ]), 0)
       z <- (mean(y) - v) / (sd(y) / sqrt(20)); cat(name, ": sicr", mean(y) / 1e6, "exakt", v / 1e6, "z =", z, "\n"); ok(abs(z) < 3, paste("sicr 1.1.1 =", name)) }

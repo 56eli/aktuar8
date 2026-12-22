@@ -27,4 +27,4 @@ Festgelegt und committet, **bevor** die Hauptsimulation läuft. Vorher gerechnet
 
 ## Änderungen nach dem Start
 
-Keine.
+- 22.12.2026, 23:39 UTC (vor der ersten fertigen Einstellung): Hauptsimulation abgebrochen und neu gestartet, weil der Code schneller wurde (Grenzen für alle K in einem Lauf, `varianten.R`). Alle Ergebnisse von zwei Beständen sind vorher und nachher bitgleich. Kein Ergebnis war bis dahin angesehen.
