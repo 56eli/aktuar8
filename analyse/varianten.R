@@ -4,7 +4,7 @@ TT <- 50; KERNE <- as.integer(Sys.getenv("KERNE", "2"))
 # optimale_grenzen() liefert in einem Lauf die Grenzen für alle Klassenzahlen: je Datensatz nur einmal rechnen
 KMAX <- 25; .og <- optimale_grenzen; .merk <- new.env()
 optimale_grenzen <- function(reserves, K, lambda = .5, min_n = 20, grid = if (length(reserves) < 1000) 100 else 300) {
-   s <- paste(c(length(reserves), min_n, grid, sprintf("%.17g", c(lambda, sum(reserves), sum(sqrt(reserves))))), collapse = " ")
+   s <- paste(c(length(reserves), min_n, grid, sprintf("%.17g", c(lambda, sum(reserves), sum(sqrt(abs(reserves)))))), collapse = " ")
    if (is.null(.merk[[s]]) || .merk[[s]]$K < K) {
       if (length(.merk) > 500) rm(list = ls(.merk), envir = .merk)
       .merk[[s]] <- list(K = max(K, KMAX), alle = .og(reserves, max(K, KMAX), lambda, min_n, grid))
