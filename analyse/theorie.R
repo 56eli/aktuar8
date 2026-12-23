@@ -23,7 +23,7 @@ aus(data.frame(art = c("je Jahr zufällig", "fest zufällig", "eine Klasse"), su
 
 # 3. Satz 4: Anzahl je Jahr K_d = (A_d^2 n_d / (6 c^2))^(1/3) mit c = 1, Beispieldaten
 rj <- reserven_je_jahr(rows, 13, 50); A <- vapply(rj, function(r) log(quantile(r, .95) / quantile(r, .05)), 0); n <- lengths(rj)
-aus(data.frame(d = c(2:12, "Tail"), n, spanne = exp(A), K = (A^2 * n / 6)^(1 / 3), median = vapply(rj, median, 0) / 1e3, glatt = glatter_median(rj, 13, mean(rows$d[rows$d >= 13 & rows$d <= 50 & rows$R >= 1])) / 1e3, row.names = NULL), "theorie_anzahl")
+aus(data.frame(d = c(2:12, "Tail"), n, q05 = vapply(rj, quantile, 0, .05) / 1e3, q95 = vapply(rj, quantile, 0, .95) / 1e3, spanne = exp(A), K = (A^2 * n / 6)^(1 / 3), median = vapply(rj, median, 0) / 1e3, glatt = glatter_median(rj, 13, mean(rows$d[rows$d >= 13 & rows$d <= 50 & rows$R >= 1])) / 1e3, row.names = NULL), "theorie_anzahl")
 
 # 4. Satz 5: Preis der Freiheit. Reserven eines Jahres lognormal, Streuung 1,1. Mehrverlust D gegenüber den wahren optimalen Grenzen,
 #    wenn die Grenzen aus n Zeilen geschätzt sind; dagegen der Mehrverlust von Grenzen, die um den Faktor f falsch liegen.

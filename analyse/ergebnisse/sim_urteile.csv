@@ -1,0 +1,31 @@
+"art","welt","variante","besser","gleich","schlechter"
+"bestes K","A","block",1,0,0
+"K = 7","A","block",1,0,0
+"bestes K","A","fest5",0,0,1
+"K = 7","A","fest5",0,0,0
+"bestes K","A","fest7",0,0,1
+"K = 7","A","fest7",0,1,0
+"bestes K","A","festmin",1,0,0
+"K = 7","A","festmin",0,1,0
+"bestes K","A","frei",0,1,0
+"K = 7","A","frei",0,1,0
+"bestes K","A","glatt",1,0,0
+"K = 7","A","glatt",0,1,0
+"bestes K","A","Kd",1,0,0
+"K = 7","A","Kd",0,1,0
+"bestes K","A","orakel",1,0,0
+"K = 7","A","orakel",1,0,0
+"bestes K","A","quantil",1,0,0
+"K = 7","A","quantil",1,0,0
+"bestes K","A","quote",1,0,0
+"K = 7","A","quote",0,0,0
+"bestes K","A","skal_0.5",1,0,0
+"K = 7","A","skal_0.5",0,1,0
+"bestes K","A","skal_1.5",1,0,0
+"K = 7","A","skal_1.5",0,0,1
+"bestes K","A","skaliert",1,0,0
+"K = 7","A","skaliert",0,1,0
+"bestes K","A","tail",1,0,0
+"K = 7","A","tail",1,0,0
+"bestes K","A","volumen",1,0,0
+"K = 7","A","volumen",1,0,0

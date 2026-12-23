@@ -1,0 +1,20 @@
+# Übersetzt das Paper; das PDF liegt als Artefakt am Lauf und wird von Hand ins Repo übernommen (paper/klassen_je_jahr.pdf).
+name: Paper
+on:
+  push:
+    branches: [main]
+  pull_request:
+    paths: ["paper/**", ".github/workflows/paper.yml"]
+permissions:
+  contents: read
+jobs:
+  pdf:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -q && sudo apt-get install -yq --no-install-recommends texlive-latex-recommended texlive-latex-extra texlive-lang-german lmodern cm-super
+      - run: cd paper && pdflatex -halt-on-error -interaction=nonstopmode klassen_je_jahr.tex && pdflatex -halt-on-error -interaction=nonstopmode klassen_je_jahr.tex | tee lauf.txt && ! grep -E "undefined|multiply defined" lauf.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: paper
+          path: paper/klassen_je_jahr.pdf
