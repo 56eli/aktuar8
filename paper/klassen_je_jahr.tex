@@ -1,0 +1,74 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}\usepackage[T1]{fontenc}\usepackage{lmodern}\usepackage[ngerman]{babel}
+\usepackage[margin=2.5cm]{geometry}\usepackage{amsmath,amssymb,amsthm,graphicx,booktabs,microtype}
+\usepackage[hidelinks]{hyperref}\usepackage{icomma}
+\newtheorem{satz}{Satz}\newcommand{\E}{\mathbb{E}}
+\emergencystretch=3em\setlength{\parskip}{.45em}\setlength{\parindent}{0pt}
+\title{Reserveklassen je Abwicklungsjahr in sicr\\[.3em]\large Sinnvoll? Vorteile, Nachteile und die Frage nach dem Optimum}
+\author{}\date{Dezember 2026}
+\begin{document}\maketitle\vspace{-2.5em}
+
+%%SEITE1%%
+
+\section{Ausgangslage}
+sicr zieht für jeden Schaden Jahr für Jahr eine Zeile (Zahlung und neue Reserveklasse) aus dem Pool seines Entwicklungsjahrs~$d$ und seiner Klasse. Ab dem Tailbeginn~$s$ teilen sich alle Jahre einen Pool je Klasse, Zahlungen werden dort mit dem Tailfaktor $f(d)=1-(d-s)/(T-s+1)$ umgerechnet. Die Klassengrenzen sind in allen Jahren gleich. Die Reserven sind es nicht: In den Beispieldaten von sicr fällt der Median der offenen Reserven von 462~Tsd.\ Euro im 2.\ auf 204~Tsd.\ im 12.\ Jahr und 102~Tsd.\ im Tail (Abbildung~\ref{fig:lage}). Feste Klassen sind deshalb früh unten und spät oben dünn besetzt.
+
+Die Idee, die Klassen mitwandern zu lassen, ist nicht neu. Murphy und McLennan (2006) ziehen Entwicklungsfaktoren aus zwei Schichten, gewählt so, \glqq that 80\% of the claims in each development period were in the lower layer, and 20\% in the upper layer\grqq. Ihre Grenze springt dabei zwischen 260 und 680~Tsd.\ und fällt ab Periode~11 auf 120~Tsd. Die DAV-Arbeitsgruppe (2025, Abschnitt 2.4.2) nennt eine \glqq dynamische Klasseneinteilung, die sich mit dem Abwicklungsjahr verändert\grqq, vorstellbar, warnt vor einer \glqq vom Abwicklungsjahr abhängende[n] Parametermatrix\grqq\ und hat den Ansatz \glqq noch nicht getestet\grqq. In anderen Gebieten sind Gitter je Zeitschritt üblich: Fella, Gallipoli und Pan (2019) lassen bei Markov-Näherungen für Lebenszyklusmodelle Zustände und Übergangsmatrix mit dem Alter wechseln, Bally und Pagès (2003) verwenden je Zeitschritt ein eigenes Gitter und verteilen eine feste Gesamtzahl von Punkten auf die Schritte. Eine Untersuchung des Nutzens für die Einzelschadenreservierung haben wir nicht gefunden.
+
+\begin{figure}[h]\centering\includegraphics{abb/abb1.pdf}
+\caption{Beispieldaten: 7 Klassen, drei Einteilungen (Striche). Blaue Fläche: 5- bis 95-Prozent-Quantil der offenen Reserven, gestrichelt der Median.}\label{fig:lage}\end{figure}
+
+\textbf{Maßstab.} \emph{Fehler je Schaden} ist die Summe der absoluten Fehler aller Schäden gegen den wahren Best Estimate, in Prozent davon. Daneben betrachten wir die Summe und die größten 10\,\% der Schäden. Gegner ist immer die beste \emph{feste} Einteilung: optimale Grenzen nach \texttt{classes\_optimal()} aus aktuar7 und die Anzahl~$K$ mit dem kleinsten Fehler.
+
+\section{Theorie}
+\subsection{Rechnen mit Klassen je Jahr}
+Die Einteilung $g_d$ gilt für die Reserven am \emph{Anfang} des Jahres $d$, $g_s$ im ganzen Tail. Eine Reserve am Ende des Jahres $d$ ist die Anfangsreserve des Jahres $d+1$ und wird nach $g_{d+1}$ eingestuft.
+\begin{satz}[Rekursion]\label{s:rek} Sei $\mu_d$ der Vektor der mittleren (im Tail durch $f$ geteilten) Zahlungen der Klassen von $g_d$ und $P_d$ die Matrix der Übergangsanteile von den Klassen von $g_d$ in die von $g_{d+1}$, eine Zeile je Klasse von $g_d$. Mit Inflation $\gamma$ ist der Erwartungswert der sicr-Simulation für einen Schaden am Ende des Jahres $d-1$
+\[ V_{d-1}=\gamma\,\bigl(\mu_d f(d)+P_d V_d\bigr),\qquad V_T=0,\qquad f(d)=1\text{ für }d<s. \]
+$P_d$ ist rechteckig, wenn die Anzahl der Klassen wechselt. Sind alle $g_d$ gleich, ist das die Rechnung von sicr.\end{satz}
+\begin{proof} sicr zieht im Jahr $d$ gleichverteilt eine Zeile des Pools. Bedingt auf die Klasse ist die erwartete Zahlung $\mu_d f(d)$ und die Wahrscheinlichkeit der nächsten Klasse eine Zeile von $P_d$. Der Rest folgt mit der Turmeigenschaft, rückwärts ab $T$.\end{proof}
+Nachgeprüft: Bei gleichen Grenzen stimmt \texttt{klassen\_be()} je Schaden auf $10^{-9}$ mit der Funktion aus aktuar7 überein. Mit wechselnden Grenzen und Anzahlen trifft die Rekursion das unveränderte sicr~1.1.1, dem wir nur die Klassennummern überschreiben (Abweichung 0,8 und $-0,3$ Standardfehler, \texttt{tests/}).
+
+\subsection{Verzerrt der Wechsel der Grenzen?}
+\begin{satz}[Bruchstelle]\label{s:bruch} Der wahre Best Estimate am Ende des Jahres $d$ sei $a_d R$, und $V_d(j)=a_d\,m_{d+1,j}$ mit $m_{d+1,j}$ = mittlere Reserve im Pool des Jahres $d+1$, Klasse $j$. In den Zeilen des Pools $d$ gehe der Anteil $p_j$ in die Klasse $j$ von $g_{d+1}$ über, mit mittlerer Endreserve $x_j$. Dann ist der Fehler, den die Einstufung am Jahresende im Mittel über den Pool verursacht,
+\[ a_d\sum_j p_j\,(m_{d+1,j}-x_j). \]
+Er ist null, wenn die Endreserven des Jahres $d$ in jeder Klasse dasselbe Mittel haben wie die Anfangsreserven des nächsten Pools. Ob $g_d$ und $g_{d+1}$ gleich sind, spielt keine Rolle.\end{satz}
+\begin{proof} Eine Zeile mit Endreserve $X$ in Klasse $j$ bekommt $a_d m_{d+1,j}$ statt $a_d X$. Mitteln über die Zeilen gibt die Formel; $g_d$ kommt darin nicht vor.\end{proof}
+Für eine einzelne Klasse von $g_d$ hebt sich der Fehler nicht auf: Wer am oberen Rand von $j$ landet, bekommt zu wenig, wer am unteren Rand landet, zu viel. Diese Umverteilung zwischen Schäden entsteht in jedem Jahr neu, mit festen Grenzen genauso.
+
+Verletzt ist die Voraussetzung, wenn im nächsten Pool andere Schäden liegen, vor allem beim Eintritt in den gemeinsamen Tailpool. In den Beispieldaten ($K=7$) beträgt der Fehler vor dem Tail im Mittel der Jahre höchstens 0,6\,\% der Endreserven. Beim Übergang in den Tail sind es bei $s=13$ $-0,7\,\%$ mit festen, $-2,7\,\%$ mit freien und $-3,6\,\%$ mit skalierten Grenzen, bei $s=17$ dagegen $-2,1$, $-1,0$ und $-0,1\,\%$. Eine klare Richtung zugunsten einer Einteilung gibt es also nicht.
+
+\subsection{Die Summe}
+\begin{satz}[Summe]\label{s:summe} Die Pools seien geschlossen: Die Zeilen des Pools $d+1$ sind genau die Schäden am Ende des Pools $d$, für alle Jahre bis $T$. Dann ist die Summe der Best Estimates über die Schäden des Pools $d$ für jede Wahl von $g_2,\dots,g_T$ gleich.\end{satz}
+\begin{proof} Sei $S_{d-1}=\sum_k n_{d,k}V_{d-1}(k)$, mit $n_{d,k}$ Zeilen in Klasse $k$. Einsetzen gibt $S_{d-1}=\gamma\bigl(f(d)\sum_i Z_i/f(d)+\sum_j N_{d,j}V_d(j)\bigr)$, wobei $N_{d,j}$ zählt, wie viele Zeilen des Jahres $d$ in Klasse $j$ enden. Bei geschlossenem Pool ist $N_{d,j}=n_{d+1,j}$, also $S_{d-1}=\gamma(\sum_i Z_i+S_d)$. Darin kommt keine Klasse vor.\end{proof}
+Echte Pools sind nicht geschlossen, die Summe bewegt sich also, aber wenig: 200 völlig zufällige Einteilungen je Jahr geben in den Beispieldaten im Mittel 81,4~Mio.\ (Standardabweichung 2,8), 200 zufällige feste 80,2~Mio.\ (2,4). \textbf{An der Summe lässt sich weder ablesen, ob Klassen je Jahr besser sind, noch, welche.}
+
+\subsection{Grenzen und Anzahl je Jahr}
+aktuar7 misst den Klassierungsverlust mit $D=\sum_i (R_i-m_{k(i)})^2/R_i$, wobei $m$ das mit $1/R$ gewichtete Klassenmittel ist.
+\begin{satz}[Optimum je Jahr]\label{s:opt} Über alle Jahre summiert zerfällt der Verlust in $\sum_d D_d(g_d)$. Er wird minimal, wenn jede Einteilung für sich optimal ist: Jede Grenze liegt in der Mitte zwischen den Klassenmitteln ihrer Nachbarn \emph{in diesem Jahr}. Mit $n_d$ Zeilen, im Logarithmus gleichverteilten Reserven der Spanne $A_d$ und Zahlungen mit Variationskoeffizient $c$ ist die beste Anzahl näherungsweise
+\[ K_d=\Bigl(\frac{A_d^2\,n_d}{6c^2}\Bigr)^{1/3}. \]
+Ein Gewicht $\omega_d$ je Jahr ändert daran nichts. Ist nur die Gesamtzahl $\sum K_d$ vorgegeben und zählt allein der Klassierungsverlust, gilt $K_d\propto(\omega_d A_d^2)^{1/3}$.\end{satz}
+\begin{proof} $g_d$ kommt nur in $D_d$ vor; der Rest sind die Sätze 2 und 3 aus aktuar7, je Jahr angewandt. Der Fehler des Jahres ist $\omega_d\,(A_d^2/(12K_d^2)+K_dc^2/n_d)$, $\omega_d$ kürzt sich beim Ableiten. Mit $\sum K_d$ fest und nur dem ersten Summanden gibt Lagrange $\omega_dA_d^2/K_d^3=\text{const}$.\end{proof}
+\textbf{Ein Optimum für das Kriterium gibt es also, und es ist je Jahr einzeln berechenbar.} Für den \emph{wahren} Fehler ist das getrennte Optimieren nur eine Näherung: $g_{d+1}$ bestimmt auch, wie grob die Endreserven des Jahres $d$ eingestuft werden, und wirkt damit auf alle jüngeren Schäden.
+
+In den Beispieldaten liegt $K_d$ (mit $c=1$) vor dem Tail zwischen 6,2 und 7,9, denn $n_d$ ist mit 189 bis 236 fast konstant und die Spanne wächst nur langsam. Im Tail mit seinen 3\,357 Zeilen sind es 21, allerdings stehen dort dieselben Schäden vielfach. \textbf{Verschiedene Anzahlen vor dem Tail lohnen nicht; wenn überhaupt, verträgt der Tail mehr Klassen, nicht weniger.}
+
+\subsection{Der Preis der Freiheit}\label{sec:preis}
+Feste Grenzen schätzt man aus allen Zeilen, freie aus den rund 200 eines Jahres. Nahe am Optimum wächst $D$ quadratisch mit dem Fehler der Grenzen. Man erwartet deshalb einen Mehrverlust, der etwa wie $1/n$ fällt; bewiesen haben wir das nicht, nur nachgerechnet (Tabelle~\ref{tab:preis}).
+
+\begin{table}[h]\centering\small\caption{Mehrverlust $D$ in \% gegenüber den besten Grenzen, Reserven lognormal mit Streuung 1,1. Links: Grenzen aus $n$ Zeilen geschätzt (je 200 Ziehungen). Rechts: richtige Form, aber alle Grenzen um den Faktor $\varphi$ zu hoch oder zu niedrig.}\label{tab:preis}
+\begin{tabular}{lrrrrr@{\hspace{2.5em}}rrrr}\toprule
+ & \multicolumn{5}{c}{geschätzt aus $n$ Zeilen} & \multicolumn{4}{c}{verschoben um $\varphi$}\\
+Klassen & 100 & 200 & 400 & 800 & 1\,600 & 1,25 & 1,5 & 2 & 3\\\midrule
+4 & 7 & 4 & 4 & 3 & 1 & 3 & 10 & 29 & 71\\ 7 & 49 & 19 & 8 & 4 & 3 & 4 & 12 & 36 & 98\\ 11 & 174 & 80 & 34 & 15 & 7 & 4 & 13 & 41 & 117\\\bottomrule\end{tabular}\end{table}
+
+Bei 7 Klassen und 200 Zeilen kostet das Schätzen 19\,\%, so viel wie Grenzen, die um einen Faktor von rund 1,6 bis 1,7 falsch liegen. Der geglättete Median fällt in den Beispieldaten von 443~Tsd.\ im 2.\ auf 195~Tsd.\ im 12.\ Jahr, eine feste Einteilung in der Mitte liegt also höchstens um den Faktor 1,5 daneben. \textbf{Vor dem Tail sind freie Grenzen bei dieser Größe demnach kein Gewinn.} Im Tail ist es umgekehrt: Der Median liegt dort weit unter dem der frühen Jahre, und an Zeilen fehlt es nicht. Mehr Klassen machen freie Grenzen noch teurer. Die Rechnung nimmt unabhängige Zeilen an. Innerhalb eines Jahres vor dem Tail stimmt das ungefähr, jeder Schaden kommt dort nur einmal vor.
+
+\textbf{Der Tail} selbst hat je Klasse nur einen Pool. Klassen, die sich \emph{innerhalb} des Tails ändern, gehen nicht, ohne die Methode zu ändern. Möglich ist eine eigene Einteilung für den ganzen Tail.
+
+%%SIMULATION%%
+
+%%BEISPIEL%%
+
+%%REST%%
+\end{document}

@@ -3,59 +3,119 @@
 "K = 7","A","block",1,0,0
 "bestes K","B","block",0,1,0
 "K = 7","B","block",1,0,0
+"bestes K","C","block",0,1,0
+"K = 7","C","block",1,0,0
+"bestes K","D","block",0,1,0
+"K = 7","D","block",0,1,0
 "bestes K","A","fest5",0,0,1
 "K = 7","A","fest5",0,0,0
 "bestes K","B","fest5",0,0,1
 "K = 7","B","fest5",0,0,0
+"bestes K","C","fest5",0,0,1
+"K = 7","C","fest5",0,0,0
+"bestes K","D","fest5",0,0,1
+"K = 7","D","fest5",0,0,0
 "bestes K","A","fest7",0,0,1
 "K = 7","A","fest7",0,1,0
 "bestes K","B","fest7",0,0,1
 "K = 7","B","fest7",0,1,0
+"bestes K","C","fest7",0,0,1
+"K = 7","C","fest7",0,1,0
+"bestes K","D","fest7",0,0,1
+"K = 7","D","fest7",0,0,1
 "bestes K","A","festmin",1,0,0
 "K = 7","A","festmin",0,1,0
 "bestes K","B","festmin",0,1,0
 "K = 7","B","festmin",0,1,0
+"bestes K","C","festmin",1,0,0
+"K = 7","C","festmin",0,1,0
+"bestes K","D","festmin",0,1,0
+"K = 7","D","festmin",0,1,0
 "bestes K","A","frei",0,1,0
 "K = 7","A","frei",0,1,0
 "bestes K","B","frei",0,1,0
 "K = 7","B","frei",1,0,0
+"bestes K","C","frei",0,1,0
+"K = 7","C","frei",1,0,0
+"bestes K","D","frei",0,1,0
+"K = 7","D","frei",0,1,0
 "bestes K","A","glatt",1,0,0
 "K = 7","A","glatt",0,1,0
 "bestes K","B","glatt",0,1,0
 "K = 7","B","glatt",1,0,0
+"bestes K","C","glatt",1,0,0
+"K = 7","C","glatt",1,0,0
+"bestes K","D","glatt",0,1,0
+"K = 7","D","glatt",0,1,0
 "bestes K","A","Kd",1,0,0
 "K = 7","A","Kd",0,1,0
 "bestes K","B","Kd",0,1,0
 "K = 7","B","Kd",1,0,0
+"bestes K","C","Kd",0,1,0
+"K = 7","C","Kd",0,1,0
+"bestes K","D","Kd",0,1,0
+"K = 7","D","Kd",0,1,0
 "bestes K","A","orakel",1,0,0
 "K = 7","A","orakel",1,0,0
 "bestes K","B","orakel",0,1,0
 "K = 7","B","orakel",1,0,0
+"bestes K","C","orakel",1,0,0
+"K = 7","C","orakel",1,0,0
+"bestes K","D","orakel",0,1,0
+"K = 7","D","orakel",0,1,0
 "bestes K","A","quantil",1,0,0
 "K = 7","A","quantil",1,0,0
 "bestes K","B","quantil",0,1,0
 "K = 7","B","quantil",1,0,0
+"bestes K","C","quantil",0,1,0
+"K = 7","C","quantil",1,0,0
+"bestes K","D","quantil",0,1,0
+"K = 7","D","quantil",0,1,0
 "bestes K","A","quote",1,0,0
 "K = 7","A","quote",0,0,0
 "bestes K","B","quote",0,0,1
 "K = 7","B","quote",0,0,0
+"bestes K","C","quote",0,0,1
+"K = 7","C","quote",0,0,0
+"bestes K","D","quote",0,0,1
+"K = 7","D","quote",0,0,0
 "bestes K","A","skal_0.5",1,0,0
 "K = 7","A","skal_0.5",0,1,0
 "bestes K","B","skal_0.5",0,1,0
 "K = 7","B","skal_0.5",1,0,0
+"bestes K","C","skal_0.5",0,1,0
+"K = 7","C","skal_0.5",1,0,0
+"bestes K","D","skal_0.5",0,1,0
+"K = 7","D","skal_0.5",0,1,0
 "bestes K","A","skal_1.5",1,0,0
 "K = 7","A","skal_1.5",0,0,1
 "bestes K","B","skal_1.5",0,1,0
 "K = 7","B","skal_1.5",0,1,0
+"bestes K","C","skal_1.5",1,0,0
+"K = 7","C","skal_1.5",0,0,1
+"bestes K","D","skal_1.5",0,1,0
+"K = 7","D","skal_1.5",0,1,0
 "bestes K","A","skaliert",1,0,0
 "K = 7","A","skaliert",0,1,0
 "bestes K","B","skaliert",0,1,0
 "K = 7","B","skaliert",1,0,0
+"bestes K","C","skaliert",1,0,0
+"K = 7","C","skaliert",0,1,0
+"bestes K","D","skaliert",0,1,0
+"K = 7","D","skaliert",0,1,0
 "bestes K","A","tail",1,0,0
 "K = 7","A","tail",1,0,0
 "bestes K","B","tail",0,1,0
 "K = 7","B","tail",1,0,0
+"bestes K","C","tail",0,1,0
+"K = 7","C","tail",1,0,0
+"bestes K","D","tail",0,1,0
+"K = 7","D","tail",0,1,0
 "bestes K","A","volumen",1,0,0
 "K = 7","A","volumen",1,0,0
 "bestes K","B","volumen",0,0,1
 "K = 7","B","volumen",0,1,0
+"bestes K","C","volumen",0,0,1
+"K = 7","C","volumen",0,1,0
+"bestes K","D","volumen",0,1,0
+"K = 7","D","volumen",0,0,1
