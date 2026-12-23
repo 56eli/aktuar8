@@ -8,7 +8,7 @@ Was sind Vorteile und Nachteile? Gibt es ein Optimum? Theoretisch hergeleitet un
 **Kurz:** Möglich ja, der Nutzen ist aber klein. Gegenüber den besten *festen* Klassen sinkt der Fehler je Schaden bei der Größe der Beispieldaten um 1,3 bis 2,9 Prozentpunkte (von rund 23 %), wenn
 Zahlungen proportional zur Reserve sind, sonst um höchstens rund 1. In den Beispieldaten ist kein Nutzen belegt. Ein Optimum gibt es für ein festes Kriterium, für den wahren Fehler ist es sehr flach.
 Mehr bringt in den künstlichen Beständen die *Anzahl*: 11 bis 17 feste Klassen statt 5 oder 7. Wer weiter gehen will, gibt nur dem Tail eine eigene Einteilung.
-Der Rückvergleich mit den Beispieldaten belegt für beides keinen Nutzen; 11 Klassen mit eigener Taileinteilung schneiden dort bei s = 13 sogar schlechter ab als 11 feste Klassen (+2,7 %, 1,9 Standardfehler).
+Der Rückvergleich mit den Beispieldaten belegt für beides keinen Nutzen; 11 Klassen mit eigener Taileinteilung haben dort bei s = 13 einen größeren Fehler als 11 feste Klassen (+2,7 %, 1,9 Standardfehler), ohne die zehn einflussreichsten Schäden bleiben 0,9 %.
 
 ## Benutzen
 
