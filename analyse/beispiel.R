@@ -1,7 +1,7 @@
 # Beispieldaten: Best Estimate mit Bootstrap (Grenzen je Ziehung neu), Rückvergleich, Stabilität, Abhängigkeit der Zahlung von der Höhe.
-# Aufruf: Rscript analyse/beispiel.R [bootstrap|rueck|stabil|hoehe|sonder], ohne Angabe alles. Schreibt beispiel_*.csv
+# Aufruf: Rscript analyse/beispiel.R [bootstrap|grenzen|rueck|stabil|hoehe|sonder], ohne Angabe alles. Schreibt beispiel_*.csv
 source("analyse/varianten.R"); source("analyse/daten.R"); E <- "analyse/ergebnisse/"
-was <- commandArgs(TRUE); if (!length(was)) was <- c("bootstrap", "rueck", "stabil", "hoehe", "sonder")
+was <- commandArgs(TRUE); if (!length(was)) was <- c("bootstrap", "grenzen", "rueck", "stabil", "hoehe", "sonder")
 aus <- function(x, n) { i <- vapply(x, is.double, NA); x[i] <- lapply(x[i], signif, 6); write.csv(x, paste0(E, n, ".csv"), row.names = FALSE); cat("\n", n, "\n"); print(x, digits = 3) }
 nam <- c("festK", "festmin", "tail", "block", "quantil", "volumen", "frei", "glatt", "skaliert", "Kd")
 alle_v <- function(r, K, s, min_n = 5) c(varianten(r[r$d <= TT, ], K, s, NULL, min_n)[nam], list(fest5 = klassen_fest(rc_vig, s), fest7 = klassen_fest(c(1, 20001, 80001, 200001, 370001, 700001, 1440001), s)))
@@ -16,12 +16,16 @@ if ("bootstrap" %in% was) {
       data.frame(s, K, variante = rownames(p), be = p[, 1], se = apply(a[, 1, ], 1, sd), diff = p[, 1] - p["festK", 1], se_diff = apply(a[, 1, ] - rep(a["festK", 1, ], each = nrow(p)), 1, sd),
          gross = p[, 2], se_gross = apply(a[, 2, ], 1, sd), diff_gross = p[, 2] - p["festK", 2], se_diff_gross = apply(a[, 2, ] - rep(a["festK", 2, ], each = nrow(p)), 1, sd), row.names = NULL) }))))
    aus(x, "beispiel_be")
-   # Wie stark schwanken die Grenzen? Standardabweichung von ln(Grenze an der Stelle eines mittleren und eines großen Schadens): Klasse, in die eine
-   # Reserve fällt, ausgedrückt durch die geometrische Mitte ihrer Klasse; robust gegen wechselnde Klassenzahl
-   s <- 13; K <- 7; lage <- function(r) { G <- alle_v(r, K, s)[c("festK", "tail", "skaliert", "glatt", "frei", "quantil")]
-      vapply(G, function(g) vapply(2:s, function(y) { b <- g[[y]][-1]; m <- exp(mean(log(b[b > 1]))); if (length(b)) log(b[which.min(abs(log(b) - log(3e5)))]) else NA_real_ }, 0), numeric(s - 1)) }
-   a <- simplify2array(mclapply(seq_len(B), function(b) lage(zieh(b)), mc.cores = KERNE)); sdg <- apply(a, 1:2, sd, na.rm = TRUE)
-   aus(data.frame(d = c(2:(s - 1), "Tail"), sdg), "beispiel_grenzen_schwankung")
+}
+
+if ("grenzen" %in% was) {
+   # Wie stark schwanken die Grenzen? Bootstrap über Schäden, 7 Klassen, s = 13: Standardabweichung von ln(Grenze k), Mittel über k = 2..7.
+   # Nur Ziehungen mit allen 7 Klassen im Jahr zählen (anteil), sonst passen die Nummern nicht zusammen
+   s <- 13; K <- 7; B <- 200; v <- c("festK", "tail", "skaliert", "glatt", "frei", "quantil"); ids <- split(seq_len(nrow(rows)), rows$id)
+   a <- mclapply(seq_len(B), function(b) { set.seed(b); G <- alle_v(rows[unlist(ids[sample.int(length(ids), replace = TRUE)]), ], K, s)[v]
+      vapply(G, function(g) vapply(g[-1], function(x) if (length(x) == K) log(x[-1]) else rep(NA_real_, K - 1), numeric(K - 1)), matrix(0, K - 1, s - 1)) }, mc.cores = KERNE)
+   a <- simplify2array(a); sdg <- apply(apply(a, 1:3, sd, na.rm = TRUE), 2:3, mean); ant <- apply(!is.na(a[1, , , ]), 1:2, mean); colnames(ant) <- paste0("anteil_", v); colnames(sdg) <- v
+   aus(data.frame(d = c(2:(s - 1), "Tail"), sdg, 100 * ant), "beispiel_grenzen_schwankung")
    G <- alle_v(rows, K, s); aus(do.call(rbind, lapply(c("festK", "skaliert", "frei"), function(n) do.call(rbind, lapply(2:s, function(y) data.frame(variante = n, d = y, klasse = seq_along(G[[n]][[y]]), grenze = G[[n]][[y]]))))), "beispiel_grenzen")
 }
 

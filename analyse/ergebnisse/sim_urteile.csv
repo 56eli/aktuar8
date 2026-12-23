@@ -1,31 +1,61 @@
 "art","welt","variante","besser","gleich","schlechter"
 "bestes K","A","block",1,0,0
 "K = 7","A","block",1,0,0
+"bestes K","B","block",0,1,0
+"K = 7","B","block",1,0,0
 "bestes K","A","fest5",0,0,1
 "K = 7","A","fest5",0,0,0
+"bestes K","B","fest5",0,0,1
+"K = 7","B","fest5",0,0,0
 "bestes K","A","fest7",0,0,1
 "K = 7","A","fest7",0,1,0
+"bestes K","B","fest7",0,0,1
+"K = 7","B","fest7",0,1,0
 "bestes K","A","festmin",1,0,0
 "K = 7","A","festmin",0,1,0
+"bestes K","B","festmin",0,1,0
+"K = 7","B","festmin",0,1,0
 "bestes K","A","frei",0,1,0
 "K = 7","A","frei",0,1,0
+"bestes K","B","frei",0,1,0
+"K = 7","B","frei",1,0,0
 "bestes K","A","glatt",1,0,0
 "K = 7","A","glatt",0,1,0
+"bestes K","B","glatt",0,1,0
+"K = 7","B","glatt",1,0,0
 "bestes K","A","Kd",1,0,0
 "K = 7","A","Kd",0,1,0
+"bestes K","B","Kd",0,1,0
+"K = 7","B","Kd",1,0,0
 "bestes K","A","orakel",1,0,0
 "K = 7","A","orakel",1,0,0
+"bestes K","B","orakel",0,1,0
+"K = 7","B","orakel",1,0,0
 "bestes K","A","quantil",1,0,0
 "K = 7","A","quantil",1,0,0
+"bestes K","B","quantil",0,1,0
+"K = 7","B","quantil",1,0,0
 "bestes K","A","quote",1,0,0
 "K = 7","A","quote",0,0,0
+"bestes K","B","quote",0,0,1
+"K = 7","B","quote",0,0,0
 "bestes K","A","skal_0.5",1,0,0
 "K = 7","A","skal_0.5",0,1,0
+"bestes K","B","skal_0.5",0,1,0
+"K = 7","B","skal_0.5",1,0,0
 "bestes K","A","skal_1.5",1,0,0
 "K = 7","A","skal_1.5",0,0,1
+"bestes K","B","skal_1.5",0,1,0
+"K = 7","B","skal_1.5",0,1,0
 "bestes K","A","skaliert",1,0,0
 "K = 7","A","skaliert",0,1,0
+"bestes K","B","skaliert",0,1,0
+"K = 7","B","skaliert",1,0,0
 "bestes K","A","tail",1,0,0
 "K = 7","A","tail",1,0,0
+"bestes K","B","tail",0,1,0
+"K = 7","B","tail",1,0,0
 "bestes K","A","volumen",1,0,0
 "K = 7","A","volumen",1,0,0
+"bestes K","B","volumen",0,0,1
+"K = 7","B","volumen",0,1,0
