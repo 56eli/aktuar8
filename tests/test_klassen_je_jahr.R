@@ -51,6 +51,15 @@ G <- list(skaliert = klassen_skaliert(l, 7, s, T), quantil = klassen_quantil(l, 
           frei = klassen_block(l, 7, s, T, 2:s), glatt = klassen_glatt(l, 7, s, T))
 for (g in names(G)) { v <- be_je_schaden(klassen_be(l, G[[g]], T, 1.03), j)
    ok(identical(G[[g]][[7]], G[[g]][[6]]) && abs(sum(v) / sum(j$v) - 1) < .25, paste(g, ": Jahr 7 ohne offene Zeilen, Summe in der Größenordnung der Wahrheit")) }
+# Dünne Jahre (3, 12 und 34 Zeilen) ebenso: mit einer oder zwei Klassen im Jahr 7 läge der Fehler je Schaden weit über dem der festen Grenzen
+auf <- which(r$d == 7 & r$R > 0); fehler <- function(v) sqrt(mean((v - j$v)^2))
+for (m in c(3, 12, 34)) { set.seed(m); l <- r[-setdiff(auf, sample(auf, m)), ]; f0 <- fehler(be_je_schaden(klassen_be(l, klassen_fest(fest, s), T, 1.03), j))
+   G <- list(skaliert = klassen_skaliert(l, 7, s, T), quantil = klassen_quantil(l, 7, s, T), volumen = klassen_volumen(l, 7, s, T), festmin = klassen_festmin(l, fest, s, T),
+             frei = klassen_block(l, 7, s, T, 2:s), glatt = klassen_glatt(l, 7, s, T))
+   for (g in names(G)) ok(identical(G[[g]][[7]], G[[g]][[6]]) && fehler(be_je_schaden(klassen_be(l, G[[g]], T, 1.03), j)) < 1.4 * f0, paste(g, ": Jahr 7 mit", m, "offenen Zeilen, Fehler je Schaden wie bei festen Grenzen")) }
+g <- list(1, 2, 3, 4)
+ok(identical(duenne_jahre(g, c(34, 35, 0, 90), 5), list(2, 2, 2, 4)) && identical(duenne_jahre(g, c(39, 40, 0, 90), 20), list(2, 2, 2, 4)), "Schwelle: 35 Zeilen, mindestens 2 * min_n")
+ok(identical(duenne_jahre(g, c(3, 9, 0, 2), 5), list(2, 2, 2, 2)) && identical(duenne_jahre(g, rep(0, 4), 5), g), "nur dünne Jahre: Einteilung des vollsten Jahres")
 q <- data.frame(id = 1:4, d = c(2, 2, 4, 4), R = c(100, 1e6), Z = c(1, 1e4, 1, 5e5), X = c(100, 1e6, 0, 0)); g <- c(1, 500)
 warnt <- function(x) tryCatch({ x; FALSE }, warning = function(w) grepl("Jahr 3 hat keine offenen Zeilen", conditionMessage(w)))
 ok(warnt(klassen_be(q, list(NULL, g, 1, g), 4)) && !warnt(klassen_be(q, list(NULL, g, g, g), 4)) && !warnt(klassen_be(q, klassen_fest(1, 4), 4)), "leeres Jahr mit einer einzigen Klasse warnt")

@@ -11,6 +11,7 @@
 - P4: Hauptsimulation und Sensitivitäten, alle 29 Einstellungen (`sim_haupt.csv`).
 - P6: Paper (12 Seiten), README, Abbildungen, CI.
 - Rückvergleich neu gerechnet: ohne Sonderschäden (mit als Sensitivität), RMSE je offenem Schaden, Standardfehler und Einfluss einzelner Schäden (`beispiel_rueckvergleich.csv`). Die frühere Fassung (Wurzel der Fehlersumme, mit Sonderschäden) wurde vorher exakt reproduziert.
+- Jahre mit weniger als 35 offenen Zeilen übernehmen die Einteilung des Nachbarjahrs (`duenne_jahre()`, `duenne_jahre.csv`). Die Ergebnisse im Paper ändern sich nicht: Das kleinste Jahr hat 44 Zeilen (`duenne_jahre_min.csv`), die Rechnungen zu den Beispieldaten sind bytegleich.
 - P7: Zahlen im Paper gegen die CSV gehalten und Abweichungen korrigiert, Ausreißerprüfung, unabhängige Prüfung im PR.
 
 ## Nächster Schritt
@@ -30,7 +31,7 @@ Keine.
 
 ## Vorläufige Antwort
 Alle 29 Einstellungen, elf Einteilungen je Jahr gegen die besten festen Grenzen, bestes K je Variante (`sim_haupt.csv`). Bestand 20 = Größe der Beispieldaten.
-- **F1:** Bestand 20: A 1,3 bis 2,9 Prozentpunkte weniger Fehler je Schaden (von rund 23 %), B 0,2 bis 1,0, D 0 bis 0,5. C bei s = 13 0,7 bis 1,1, bei s = 17 höchstens 0,5. Nirgends in A bis D „schlechter“. Zahl der Klassen zählt mehr: 5 feste Klassen sind 1,8 bis 12,7 Punkte schlechter. Beispieldaten: kein belegter Nutzen, auch nicht für 11 statt 7 feste Klassen (`beispiel_rueckvergleich.csv`).
+- **F1:** Bestand 20: A 1,3 bis 2,9 Prozentpunkte weniger Fehler je Schaden (von rund 23 %), B 0,2 bis 1,0, D 0 bis 0,5. C bei s = 13 0,7 bis 1,1, bei s = 17 höchstens 0,5. Nirgends in A bis D „schlechter“. Zahl der Klassen zählt mehr: 5 feste Klassen sind 1,8 bis 12,7 Punkte schlechter. Beispieldaten: kein belegter Nutzen, auch nicht für 11 statt 5 oder 7 feste Klassen und nicht für 11 Klassen mit eigener Taileinteilung (`beispiel_rueckvergleich.csv`).
 - **Ausreißer** (nachträgliche Prüfung, 24 Einstellungen, `ausreisser.csv`): Der Vorsprung in A bei Bestand 20 hält (ohne die zehn extremsten Bestände 0,9 bis 1,7 Punkte). Die großen Mittelwerte in C 20 (s = 13), A 40 (s = 17) und B 40 (s = 13) tragen ein bis drei Bestände.
 - **F2:** Nachteil vor allem Stabilität: Bei freien Grenzen wechseln 13,9 % der Schäden mit unveränderter Reserve die Klasse, wenn ein Jahr dazukommt, bei festen 2,8 %.
 - **F3:** Für ein Kriterium ja, je Jahr einzeln berechenbar. Für den wahren Fehler ja, aber flach (7 Klassen: 0 bis 1,3 Punkte; 11 statt 7 Klassen: 3 bis 6). Aus den Daten kaum bestimmbar: Von 10 bis 80 neuen Schäden im Jahr zahlt sich freies Optimieren nie klar aus.
