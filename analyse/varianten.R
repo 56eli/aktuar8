@@ -29,7 +29,7 @@ varianten <- function(r, K, s, O = NULL, min_n = 5, voll = TRUE) {
              volumen = klassen_volumen(r, K, s, TT, min_n), frei = frei, glatt = klassen_glatt(r, K, s, TT, min_n, .5, 2, frei),
              Kd = klassen_skaliert(r, K, s, TT, min_n, 1, klassen_anzahl(r, K, s, TT)))
    for (t in thetas) v[[if (t == 1) "skaliert" else paste0("skal_", t)]] <- klassen_skaliert(r, K, s, TT, min_n, t)
-   if (!is.null(O)) v$orakel <- c(list(NULL), leere_jahre(unname(Map(function(a, x) zusammenlegen(nimm(a, K), x, min_n), O, rj)), lengths(rj)))
+   if (!is.null(O)) v$orakel <- c(list(NULL), duenne_jahre(unname(Map(function(a, x) zusammenlegen(nimm(a, K), x, min_n), O, rj)), lengths(rj), min_n))
    v
 }
 
