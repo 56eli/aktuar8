@@ -7,7 +7,7 @@ Was sind Vorteile und Nachteile? Gibt es ein Optimum? Theoretisch hergeleitet un
 
 **Kurz:** Möglich ja, der Nutzen ist aber klein. Gegenüber den besten *festen* Klassen sinkt der Fehler je Schaden bei der Größe der Beispieldaten um 1,3 bis 2,9 Prozentpunkte (von rund 23 %), wenn
 Zahlungen proportional zur Reserve sind, sonst um höchstens rund 1. In den Beispieldaten ist kein Nutzen belegt. Ein Optimum gibt es für ein festes Kriterium, für den wahren Fehler ist es sehr flach.
-Mehr bringt die *Anzahl*: 11 bis 14 feste Klassen statt 5 oder 7. Wer weiter gehen will, gibt nur dem Tail eine eigene Einteilung.
+Mehr bringt die *Anzahl*: 11 bis 17 feste Klassen statt 5 oder 7. Wer weiter gehen will, gibt nur dem Tail eine eigene Einteilung.
 
 ## Benutzen
 
