@@ -10,10 +10,10 @@
 - Literatur nachgeschlagen (DAV 2025, Murphy/McLennan 2006, Fella u. a. 2019, Bally/Pagès 2003, Kemeny/Snell über eine Vorlesung).
 
 ## Nächster Schritt
-Ausreißerprüfung ins Paper (Platzhalter `%%AUSR1%%`, `%%AUSR%%`, `%%A4017%%`) und ihre Laufzeit in die README (`%%T_AUSR%%`), PDF aus der CI einchecken, dann Gegenprüfung.
+PDF aus der CI einchecken, Gegenprüfung (P7), Abschlusskommentar im Issue.
 
 ## Laufende Rechnungen
-`KERNE=2 Rscript analyse/ausreisser.R`: Teile `ausr_*`, `schl_*` in `analyse/ergebnisse/teile/`, 24 Einstellungen. Vorhandene werden übersprungen, ein Neustart kostet also nur die offene Einstellung.
+Keine.
 
 ## Entscheidungen
 - Rechnung auf br1 statt im Cloud-Container (Entscheidung des Auftraggebers).
@@ -27,6 +27,6 @@ Ausreißerprüfung ins Paper (Platzhalter `%%AUSR1%%`, `%%AUSR%%`, `%%A4017%%`) 
 ## Vorläufige Antwort
 Alle 29 Einstellungen, elf Einteilungen je Jahr gegen die besten festen Grenzen, bestes K je Variante (`sim_haupt.csv`). Bestand 20 = Größe der Beispieldaten.
 - **F1:** Bestand 20: A 1,3 bis 2,9 Prozentpunkte weniger Fehler je Schaden (von rund 23 %), B 0,2 bis 1,0, D 0 bis 0,5. C bei s = 13 0,7 bis 1,1, bei s = 17 höchstens 0,5. Nirgends in A bis D „schlechter“. Zahl der Klassen zählt mehr: 5 feste Klassen sind 1,8 bis 12,7 Punkte schlechter. Beispieldaten: kein belegter Nutzen.
-- **Ausreißer** (nachträgliche Prüfung, bisher nur Bestand 20, s = 13): Der Vorsprung in C hängt an einem Bestand von 200 (Seed 1091), in A nicht. Offen: B 40 bei s = 13 und A 40 bei s = 17.
+- **Ausreißer** (nachträgliche Prüfung, 24 Einstellungen, `ausreisser.csv`): Der Vorsprung in A bei Bestand 20 hält (ohne die zehn extremsten Bestände 0,9 bis 1,7 Punkte). Die großen Mittelwerte in C 20 (s = 13), A 40 (s = 17) und B 40 (s = 13) tragen ein bis drei Bestände.
 - **F2:** Nachteil vor allem Stabilität: Bei freien Grenzen wechseln 13,9 % der Schäden mit unveränderter Reserve die Klasse, wenn ein Jahr dazukommt, bei festen 2,8 %.
 - **F3:** Für ein Kriterium ja, je Jahr einzeln berechenbar. Für den wahren Fehler ja, aber flach (7 Klassen: 0 bis 1,3 Punkte; 11 statt 7 Klassen: 3 bis 6). Aus den Daten kaum bestimmbar: Von 10 bis 80 neuen Schäden im Jahr zahlt sich freies Optimieren nie klar aus.

@@ -53,7 +53,7 @@ Aus dem Repo-Verzeichnis, Ergebnisse in `analyse/ergebnisse/`. `KERNE=2` setzt d
 | `analyse/beispiel.R` | Beispieldaten: Bootstrap, Grenzen, Rückvergleich, Stabilität (braucht sicr) | rund 30 min |
 | `analyse/sim_alle.sh` | Hauptsimulation nach `analyse/plan.md`, 29 Einstellungen, setzt nach Abbruch fort | rund 2,5 h (2 Prozesse) |
 | `analyse/sim_sens.R` | Mindestbesetzung, leere Pools | 17 min (1 Prozess) |
-| `analyse/ausreisser.R` | nachträgliche Prüfung: tragen einzelne Bestände das Ergebnis? (nach `auswertung.R`) | %%T_AUSR%% |
+| `analyse/ausreisser.R` | nachträgliche Prüfung: tragen einzelne Bestände das Ergebnis? (nach `auswertung.R`) | 38 min (2 Kerne) |
 | `analyse/auswertung.R`, `abbildungen.R` | Entscheidungsregel und Tabellen, Abbildungen (ggplot2), zuletzt | Sekunden |
 
 ## Quellen

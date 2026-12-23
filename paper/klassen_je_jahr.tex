@@ -10,9 +10,9 @@
 
 \section*{Antworten in Kürze}
 \begin{enumerate}\setlength{\itemsep}{.25em}
-\item \textbf{Sind Klassen je Jahr sinnvoll?} Möglich sind sie, und der Wechsel der Grenzen verzerrt nicht von sich aus. Der Nutzen ist aber klein und hängt davon ab, wie die Zahlungen von der Reserve abhängen. In künstlichen Beständen von der Größe der Beispieldaten sinkt der Fehler je Schaden gegenüber den besten \emph{festen} Klassen um 1,3 bis 2,9 Prozentpunkte (von rund 23\,\%, Standardfehler 0,5 bis 0,8), wenn Zahlungen proportional zur Reserve sind und die Reserven wie in den Beispieldaten über die Jahre fallen. Hängen sie an der absoluten Höhe, sind es höchstens 1,0 (von rund 14\,\%, Standardfehler 0,2). %%AUSR1%%
+\item \textbf{Sind Klassen je Jahr sinnvoll?} Möglich sind sie, und der Wechsel der Grenzen verzerrt nicht von sich aus. Der Nutzen ist aber klein und hängt davon ab, wie die Zahlungen von der Reserve abhängen. In künstlichen Beständen von der Größe der Beispieldaten sinkt der Fehler je Schaden gegenüber den besten \emph{festen} Klassen um 1,3 bis 2,9 Prozentpunkte (von rund 23\,\%, Standardfehler 0,5 bis 0,8), wenn Zahlungen proportional zur Reserve sind und die Reserven wie in den Beispieldaten über die Jahre fallen. Hängen sie an der absoluten Höhe, sind es höchstens 1,0 (von rund 14\,\%, Standardfehler 0,2). Zählt der Rang im Jahr, sind es im Mittel bis 1,1, doch das trägt ein einziger von 200 Beständen.
  In den Beispieldaten ist kein Nutzen belegt: Der Best Estimate ändert sich um weniger als zwei Bootstrap-Fehler, der Rückvergleich um höchstens 4\,\%.
-\item \textbf{Vorteile und Nachteile?} Dafür spricht: weniger dünn besetzte Klassen, seltener grobe Fehler, bessere Werte für die größten Schäden. Dagegen: Schäden wechseln die Klasse, ohne dass sich ihre Reserve ändert (13,9 statt 2,8\,\% im Jahr bei freien Grenzen), die Grenzen eines Jahres sind aus nur rund 200 Zeilen geschätzt, und sicr sieht das nicht vor. Tabelle~\ref{tab:provor} führt alle Punkte mit Beleg auf.
+\item \textbf{Vorteile und Nachteile?} Dafür spricht: weniger dünn besetzte Klassen, meist seltener grobe Fehler, bessere Werte für die größten Schäden. Dagegen: Schäden wechseln die Klasse, ohne dass sich ihre Reserve ändert (13,9 statt 2,8\,\% im Jahr bei freien Grenzen), die Grenzen eines Jahres sind aus nur rund 200 Zeilen geschätzt, und sicr sieht das nicht vor. Tabelle~\ref{tab:provor} führt alle Punkte mit Beleg auf.
 \item \textbf{Gibt es ein Optimum?} Die Antwort hängt davon ab, was man meint.
  \begin{itemize}\setlength{\itemsep}{0em}
  \item \emph{Für ein festes Kriterium: ja.} Der Klassierungsverlust zerfällt in Jahre, jede Einteilung lässt sich für sich optimieren (Satz~\ref{s:opt}).
@@ -112,10 +112,10 @@ D & 40 & 25 / 25 & 10,5 / 11,1 & $-0,4$ / $-0,3$ & $-0,6$ / $-0,8$ & $-0,5$ / $-
 \bottomrule\end{tabular}\end{table}
 
 \begin{itemize}\setlength{\itemsep}{0em}
-\item \textbf{A:} Klassen je Jahr sind genauer, bei der Größe der Beispieldaten um 1,3 bis 2,9 Punkte. Beim doppelten Bestand und $s=13$ bleiben höchstens 0,9, beim vierfachen höchstens 1,0: Mit mehr Schäden tragen auch feste Grenzen mehr Klassen. Beim doppelten Bestand und $s=17$ sind es 2,3 bis 3,6, aber mit Standardfehlern von 1,6 bis 1,9. %%A4017%%
+\item \textbf{A:} Klassen je Jahr sind genauer, bei der Größe der Beispieldaten um 1,3 bis 2,9 Punkte. Beim doppelten Bestand und $s=13$ bleiben höchstens 0,9, beim vierfachen höchstens 1,0: Mit mehr Schäden tragen auch feste Grenzen mehr Klassen. Beim doppelten Bestand und $s=17$ sind es 2,3 bis 3,6, aber mit Standardfehlern von 1,6 bis 1,9. Zwei von 200 Beständen tragen das meiste davon.
 
-\item \textbf{B:} Obwohl die Welt für feste Grenzen gebaut ist, schaden Klassen je Jahr nicht. Beim halben Bestand sind sie 0,9 bis 1,6 Punkte genauer, bei der Größe der Beispieldaten 0,2 bis 1,0.
-\item \textbf{C:} Ausgerechnet hier, wo der Rang im Jahr zählt, bleibt wenig. Die 1,8 bis 2,5 Punkte beim halben Bestand und $s=17$ sind überwiegend ein Fehlgriff bei der Klassenzahl: Auf den 30 Auswahlbeständen gewannen 17 feste Klassen, auf den Auswertungsbeständen sind sie mit 18,0\,\% schlechter als 7 feste (16,7\,\%).
+\item \textbf{B:} Obwohl die Welt für feste Grenzen gebaut ist, schaden Klassen je Jahr nicht. Beim halben Bestand sind sie 0,9 bis 1,6 Punkte genauer, bei der Größe der Beispieldaten 0,2 bis 1,0. Die 1,7 bis 2,1 Punkte beim doppelten Bestand und $s=13$ stammen überwiegend aus drei Beständen.
+\item \textbf{C:} Ausgerechnet hier, wo der Rang im Jahr zählt, bleibt wenig. Bei der Größe der Beispieldaten und $s=13$ sind es 0,7 bis 1,1 Punkte, fast ganz aus einem Bestand. Die 1,8 bis 2,5 Punkte beim halben Bestand und $s=17$ sind überwiegend ein Fehlgriff bei der Klassenzahl: Auf den 30 Auswahlbeständen gewannen 17 feste Klassen, auf den Auswertungsbeständen sind sie mit 18,0\,\% schlechter als 7 feste (16,7\,\%).
 \item \textbf{D:} Kein Unterschied, wie erwartet. Einer von 66 Vergleichen erreicht die Schwelle.
 \end{itemize}
 Von den elf Einteilungen je Jahr war in den Welten A bis D keine irgendwo \glqq schlechter\grqq. Gleiches Reservevolumen je Klasse war es mehrfach (B und C, bis 2,3 Punkte). 5 feste Klassen sind 1,8 bis 12,7 Punkte schlechter als die beste feste Anzahl. \textbf{Die Zahl der Klassen zählt also mehr als ihre Wanderung.}
@@ -123,7 +123,12 @@ Von den elf Einteilungen je Jahr war in den Welten A bis D keine irgendwo \glqq 
 \begin{figure}[htb]\centering\includegraphics{abb/abb2.pdf}
 \caption{Differenz zu den festen Grenzen mit Intervall von $\pm2$ Standardfehlern. Grau: weniger als 1 Prozentpunkt.}\label{fig:haupt}\end{figure}
 
-\textbf{Einzelne Bestände.} %%AUSR%%
+\textbf{Einzelne Bestände.} Diese Prüfung kam nachträglich, als wir die ersten Ergebnisse kannten (sechs Einteilungen je Jahr, \texttt{ausreisser.csv}).
+\begin{itemize}\setlength{\itemsep}{0em}
+\item \emph{Der Vorsprung in A hält} bei der Größe der Beispieldaten: Ohne die zehn Bestände mit den größten Differenzen bleiben 0,9 bis 1,7 Punkte, der Median liegt bei 1,1 bis 1,9.
+\item \emph{Andere große Mittelwerte halten nicht.} In C ($s=13$, Größe der Beispieldaten) verfehlen feste Grenzen einen Bestand um 116\,\%, Klassen je Jahr um 23 bis 26\,\%. Ohne die zwei extremsten Bestände bleiben höchstens 0,4 Punkte. Beim doppelten Bestand bleiben ohne die zehn extremsten in A ($s=17$) 0,4 bis 0,7 und in B ($s=13$) 0,4 bis 0,6 Punkte.
+\item \emph{Grobe Fehler} haben feste Grenzen öfter, aber nicht nur sie: In einem Bestand der Welt A liegen freie Grenzen 199\,\% daneben, feste 55\,\% und die eigene Taileinteilung 63\,\%.
+\end{itemize}
 
 \textbf{Gleiche Klassenzahl.} Mit je 7 Klassen ist die eigene Taileinteilung in A 1,4 bis 3,7, in B 0,8 bis 1,3 und in C 0,4 bis 1,5 Punkte genauer, freie Grenzen 1,2 bis 2,8, 1,3 bis 1,7 und 0,9 bis 1,8 Punkte. In D liegen beide höchstens 0,3 vorn. Dünne Klassen nur zusammenzulegen bringt hier fast nichts. Grenzen, die anderthalbmal so stark wandern wie der Median, sind in A und C 2,2 bis 4,5 Punkte \emph{schlechter}.
 
@@ -178,7 +183,7 @@ Tabelle~\ref{tab:provor} nennt zu jedem Punkt, worauf er beruht.
 \textbf{Dafür} & Beleg\\\midrule
 Genauer je Schaden, wenn Zahlungen proportional zur Reserve sind und die Reserven fallen: 1,3 bis 2,9 Punkte bei der Größe der Beispieldaten & Simulation, Tabelle~\ref{tab:haupt}\\
 Größte 10\,\% der Schäden genauer, vor allem in A und B & Simulation, Abschnitt~\ref{sec:erg}\\
-Schutz vor seltenen groben Fehlern in dünn besetzten Klassen & Simulation, nachträgliche Prüfung\\
+Meist seltener grobe Fehler durch dünn besetzte Klassen, mit Ausnahmen & Simulation, nachträgliche Prüfung\\
 Der Wechsel der Grenzen verzerrt nicht von sich aus & Satz~\ref{s:bruch}\\
 Der Tail mit niedrigeren Reserven bekommt passende Klassen & Tabelle~\ref{tab:preis}, Beispieldaten\\\midrule
 \textbf{Dagegen} & \\\midrule
