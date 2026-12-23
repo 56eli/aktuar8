@@ -7,7 +7,7 @@ Was sind Vorteile und Nachteile? Gibt es ein Optimum? Theoretisch hergeleitet un
 
 **Kurz:** Möglich ja, der Nutzen ist aber klein. Gegenüber den besten *festen* Klassen sinkt der Fehler je Schaden bei der Größe der Beispieldaten um 1,3 bis 2,9 Prozentpunkte (von rund 23 %), wenn
 Zahlungen proportional zur Reserve sind, sonst um höchstens rund 1. In den Beispieldaten ist kein Nutzen belegt. Ein Optimum gibt es für ein festes Kriterium, für den wahren Fehler ist es sehr flach.
-Mehr bringt die *Anzahl*: 11 bis 17 feste Klassen statt 5 oder 7. Wer weiter gehen will, gibt nur dem Tail eine eigene Einteilung.
+Mehr bringt in den künstlichen Beständen die *Anzahl*: 11 bis 17 feste Klassen statt 5 oder 7. Der Rückvergleich mit den Beispieldaten zeigt dafür keinen Nutzen. Wer weiter gehen will, gibt nur dem Tail eine eigene Einteilung.
 
 ## Benutzen
 
@@ -43,6 +43,9 @@ Das Beispiel lässt die Sonderschäden der Vignette im Bestand und in den Pools;
 ## Nachrechnen
 
 Aus dem Repo-Verzeichnis, Ergebnisse in `analyse/ergebnisse/`. `KERNE=2` setzt die Zahl der Prozesse. Laufzeiten auf einem ausgelasteten Server mit 2 Kernen.
+
+**Neu rechnen:** `sim_alle.sh` und `ausreisser.R` überspringen Einstellungen, deren Datei in `analyse/ergebnisse/teile/` liegt, und diese Dateien sind im Repo. Nach einer Änderung am Code deshalb
+zuerst `rm analyse/ergebnisse/teile/*.csv`, sonst bleiben die alten Zahlen stehen. Danach setzt ein abgebrochener Lauf wieder fort.
 
 | Skript | Inhalt | Dauer |
 |---|---|---|

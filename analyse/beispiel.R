@@ -30,6 +30,8 @@ if ("grenzen" %in% was) {
 }
 
 if ("rueck" %in% was) {
+   # Anders als in den übrigen Teilen bleiben die Sonderschäden hier in Pools, Bestand und Zahlungen.
+   # wurzel_sq = Wurzel der Summe der quadrierten Fehler über alle Schäden und Stichtage in Mio., kein Fehler je Schaden: nur zum Vergleich der Varianten
    h <- 5; hist <- pool_rows(ecd, 1989:last)
    # Zahlungen der nächsten h Jahre je Schaden, ohne Inflation (indexierte Beträge)
    vor <- function(r, G, cl) { s <- length(G); f <- klassen_be(r, G, TT); K <- nrow(f$V); v <- numeric(nrow(cl))
@@ -43,8 +45,8 @@ if ("rueck" %in% was) {
          do.call(rbind, lapply(names(G), function(n) { v <- vor(r, G[[n]], cl); data.frame(t, s, K, variante = n, ist = sum(ist), soll = sum(v), ist_gross = sum(ist[gr]), soll_gross = sum(v[gr]), sq = sum((v - ist)^2)) })) })))) }, mc.cores = KERNE))
    f <- x[x$variante == "festK", ]; x$d_sq <- x$sq - f$sq[match(paste(x$t, x$s, x$K), paste(f$t, f$s, f$K))]
    a <- do.call(rbind, lapply(split(x, list(x$variante, x$K, x$s)), function(z) data.frame(z[1, c("s", "K", "variante")], summe = 100 * (sum(z$soll) / sum(z$ist) - 1), gross = 100 * (sum(z$soll_gross) / sum(z$ist_gross) - 1),
-      rmse = sqrt(sum(z$sq)) / 1e6, besser_als_fest = sum(z$d_sq < 0), stichtage = nrow(z), row.names = NULL)))
-   a$rmse_diff <- a$rmse - a$rmse[match(paste(a$s, a$K, "festK"), paste(a$s, a$K, a$variante))]; rownames(a) <- NULL; aus(a, "beispiel_rueckvergleich")
+      wurzel_sq = sqrt(sum(z$sq)) / 1e6, besser_als_fest = sum(z$d_sq < 0), stichtage = nrow(z), row.names = NULL)))
+   a$wurzel_sq_diff <- a$wurzel_sq - a$wurzel_sq[match(paste(a$s, a$K, "festK"), paste(a$s, a$K, a$variante))]; rownames(a) <- NULL; aus(a, "beispiel_rueckvergleich")
 }
 
 if ("stabil" %in% was) {

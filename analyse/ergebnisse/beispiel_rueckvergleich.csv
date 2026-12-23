@@ -1,4 +1,4 @@
-"s","K","variante","summe","gross","rmse","besser_als_fest","stichtage","rmse_diff"
+"s","K","variante","summe","gross","wurzel_sq","besser_als_fest","stichtage","wurzel_sq_diff"
 13,7,"block",11.97,8.63017,11.0128,11,16,-0.139311
 13,7,"fest5",10.7655,8.44976,11.1959,8,16,0.0437996
 13,7,"fest7",10.5534,7.08075,10.9912,12,16,-0.160888
