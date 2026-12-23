@@ -5,7 +5,9 @@ Was sind Vorteile und Nachteile? Gibt es ein Optimum? Theoretisch hergeleitet un
 
 **Zum Lesen: [paper/klassen_je_jahr.pdf](paper/klassen_je_jahr.pdf)** (Antworten auf Seite 1)
 
-%%ERGEBNIS%%
+**Kurz:** Möglich ja, der Nutzen ist aber klein. Gegenüber den besten *festen* Klassen sinkt der Fehler je Schaden bei der Größe der Beispieldaten um 1,3 bis 2,9 Prozentpunkte (von rund 23 %), wenn
+Zahlungen proportional zur Reserve sind, sonst um höchstens rund 1. In den Beispieldaten ist kein Nutzen belegt. Ein Optimum gibt es für ein festes Kriterium, für den wahren Fehler ist es sehr flach.
+Mehr bringt die *Anzahl*: 11 bis 14 feste Klassen statt 5 oder 7. Wer weiter gehen will, gibt nur dem Tail eine eigene Einteilung.
 
 ## Benutzen
 
@@ -44,13 +46,14 @@ Aus dem Repo-Verzeichnis, Ergebnisse in `analyse/ergebnisse/`. `KERNE=2` setzt d
 
 | Skript | Inhalt | Dauer |
 |---|---|---|
-| `tests/test_klassen_je_jahr.R` | Formeln, leere Pools, Abgleich mit sicr 1.1.1 (ohne sicr übersprungen, mit Meldung) | %%T_TEST%% |
+| `tests/test_klassen_je_jahr.R` | Formeln, leere Pools, Abgleich mit sicr 1.1.1 (ohne sicr übersprungen, mit Meldung) | rund 1 min |
 | `analyse/welten_pruefen.R` | wahrer Best Estimate gegen Simulation, Lage der Reserven je Welt | Minuten |
 | `analyse/theorie.R` | Zahlen zu den Sätzen | Minuten |
 | `analyse/optimum.R` | Lage und Flachheit des Optimums bei bekannter Wahrheit | rund 20 min |
 | `analyse/beispiel.R` | Beispieldaten: Bootstrap, Grenzen, Rückvergleich, Stabilität (braucht sicr) | rund 30 min |
-| `analyse/sim_alle.sh` | Hauptsimulation nach `analyse/plan.md`, 29 Einstellungen, setzt nach Abbruch fort | %%T_SIM%% |
-| `analyse/sim_sens.R` | Mindestbesetzung, leere Pools | %%T_SENS%% |
+| `analyse/sim_alle.sh` | Hauptsimulation nach `analyse/plan.md`, 29 Einstellungen, setzt nach Abbruch fort | rund 2,5 h (2 Prozesse) |
+| `analyse/sim_sens.R` | Mindestbesetzung, leere Pools | 17 min (1 Prozess) |
+| `analyse/ausreisser.R` | nachträgliche Prüfung: tragen einzelne Bestände das Ergebnis? (nach `auswertung.R`) | %%T_AUSR%% |
 | `analyse/auswertung.R`, `abbildungen.R` | Entscheidungsregel und Tabellen, Abbildungen (ggplot2), zuletzt | Sekunden |
 
 ## Quellen
