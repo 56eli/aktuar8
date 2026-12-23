@@ -21,8 +21,9 @@ ok(all.equal(be_je_schaden(f, data.frame(d = 1, R = 1000)), 17), "leerer Pool, R
 ok(all.equal(be_je_schaden(klassen_be(q, G, 4, leer = "nummer"), data.frame(d = 1, R = 1000)), 10), "Regel nummer: von Hand 10 + 0 + 0")
 
 # 3. rechteckige Übergänge von Hand
-q <- data.frame(id = 1:4, d = c(2, 2, 3, 3), R = c(100, 100, 100, 900), Z = c(10, 30, 5, 50), X = c(100, 900, 0, 0))
-ok(all.equal(be_je_schaden(klassen_be(q, list(NULL, 1, c(1, 500)), 3), data.frame(d = 1, R = 100)), 20 + (5 + 50) / 2), "K_2 = 1, K_3 = 2 von Hand")
+# Jahr 3 hat eine Zeile mehr als aus Jahr 2 kommt: mit den Grenzen aus Jahr 2 käme 20 + (5 + 50 + 20) / 3 = 45 heraus
+q <- data.frame(id = 1:5, d = c(2, 2, 3, 3, 3), R = c(100, 100, 100, 900, 900), Z = c(10, 30, 5, 50, 20), X = c(100, 900, 0, 0, 0))
+ok(all.equal(be_je_schaden(klassen_be(q, list(NULL, 1, c(1, 500)), 3), data.frame(d = 1, R = 100)), 20 + (5 + (50 + 20) / 2) / 2), "K_2 = 1, K_3 = 2 von Hand: 40")
 
 # 4. Summe hängt bei geschlossenem Pool nicht an den Klassen, auch nicht je Jahr (Satz 3 im Paper)
 g <- do.call(rbind, lapply(2:s, function(y) { x <- r[r$d == 2, ][1:200, ]; x$id <- 1:200; x$d <- y; x }))
