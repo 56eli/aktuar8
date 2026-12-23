@@ -10,10 +10,11 @@
 - Literatur nachgeschlagen (DAV 2025, Murphy/McLennan 2006, Fella u. a. 2019, Bally/Pagès 2003, Kemeny/Snell über eine Vorlesung).
 - P4: Hauptsimulation und Sensitivitäten, alle 29 Einstellungen (`sim_haupt.csv`).
 - P6: Paper (12 Seiten), README, Abbildungen, CI.
+- Rückvergleich neu gerechnet: ohne Sonderschäden (mit als Sensitivität), RMSE je offenem Schaden, Standardfehler und Einfluss einzelner Schäden (`beispiel_rueckvergleich.csv`). Die frühere Fassung (Wurzel der Fehlersumme, mit Sonderschäden) wurde vorher exakt reproduziert.
 - P7: Zahlen im Paper gegen die CSV gehalten und Abweichungen korrigiert, Ausreißerprüfung, unabhängige Prüfung im PR.
 
 ## Nächster Schritt
-Rückvergleich ohne Sonderschäden rechnen und als Fehler je Schaden ausweisen (`beispiel.R rueck`, braucht sicr). Offen ist außerdem die Prüfung durch einen Aktuar.
+Keiner. Offen ist nur die Prüfung durch einen Aktuar.
 
 ## Laufende Rechnungen
 Keine.
