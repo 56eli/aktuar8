@@ -11,7 +11,7 @@
 - P4: Hauptsimulation und Sensitivitäten, alle 29 Einstellungen (`sim_haupt.csv`).
 - P6: Paper (12 Seiten), README, Abbildungen, CI.
 - Rückvergleich neu gerechnet: ohne Sonderschäden (mit als Sensitivität), RMSE je offenem Schaden, Standardfehler und Einfluss einzelner Schäden (`beispiel_rueckvergleich.csv`). Die frühere Fassung (Wurzel der Fehlersumme, mit Sonderschäden) wurde vorher exakt reproduziert.
-- Jahre mit weniger als 35 offenen Zeilen übernehmen die Einteilung des Nachbarjahrs (`duenne_jahre()`, `duenne_jahre.csv`). Die Ergebnisse im Paper ändern sich nicht: Das kleinste Jahr hat 44 Zeilen (`duenne_jahre_min.csv`), die Rechnungen zu den Beispieldaten sind bytegleich.
+- Jahre mit weniger als 35 offenen Zeilen (oder weniger als `2 * min_n`) übernehmen die Einteilung des Nachbarjahrs (`duenne_jahre()`, `duenne_jahre.csv`). Die Ergebnisse im Paper ändern sich nicht: Das kleinste Jahr hat 44 Zeilen (`duenne_jahre_min.csv`), die Rechnungen zu den Beispieldaten sind bytegleich.
 - P7: Zahlen im Paper gegen die CSV gehalten und Abweichungen korrigiert, Ausreißerprüfung, unabhängige Prüfung im PR.
 
 ## Nächster Schritt
