@@ -66,7 +66,24 @@ Bei 7 Klassen und 200 Zeilen kostet das Schätzen 19\,\%, so viel wie Grenzen, d
 
 \textbf{Der Tail} selbst hat je Klasse nur einen Pool. Klassen, die sich \emph{innerhalb} des Tails ändern, gehen nicht, ohne die Methode zu ändern. Möglich ist eine eigene Einteilung für den ganzen Tail.
 
+\section{Simulation mit bekannter Wahrheit}\label{sec:sim}
+\textbf{Welten.} In echten Daten kennt man den wahren Best Estimate nicht, in künstlichen schon. Wir erzeugen Bestände aus vier Welten (\texttt{analyse/welten.R}):
+\begin{itemize}\setlength{\itemsep}{0em}
+\item \textbf{A, proportional:} Zahlung und Abbau sind im Mittel proportional zur Reserve, wie in aktuar7. Die Reserven fallen über die Jahre wie in den Beispieldaten.
+\item \textbf{B, absolute Höhe:} Kleine Reserven zahlen je Euro mehr und schließen eher. Es zählt die Höhe in Euro, unabhängig vom Jahr. Das spricht für feste Grenzen.
+\item \textbf{C, Rang:} Dasselbe, aber es zählt der Rang unter den offenen Schäden des Jahres. Das spricht für Klassen je Jahr.
+\item \textbf{D, gleiche Lage:} Proportional, die Reserven verschieben sich nicht. Klassen je Jahr dürften hier nichts bringen (Kontrolle).
+\end{itemize}
+\textbf{Regel.} Hypothesen, Maß und Regel standen vor der Hauptsimulation fest (\texttt{analyse/plan.md}). \emph{Besser} heißt: mindestens 1~Prozentpunkt weniger Fehler je Schaden als die festen Grenzen \emph{und} mindestens 2~Standardfehler, gepaart auf denselben Beständen. Jede Variante bekommt ihr bestes~$K$, gewählt auf 30 anderen Beständen. Ausgewertet wird auf 200 Beständen je Einstellung.
+
 %%SIMULATION%%
+
+\subsection{Wie flach ist das Optimum, wenn man die Wahrheit kennt?}\label{sec:flach}
+Mit einem sehr großen Bestand (1\,500 statt 20 neue Schäden je Jahr) fällt der Schätzfehler fast weg. Wir lassen die Grenzen mit dem Anteil~$\theta$ der Medianverschiebung wandern: $\theta=0$ heißt fest, $\theta=1$ voll mit dem Median (Abbildung~\ref{fig:theta}). Bei 7 Klassen liegt das beste geprüfte $\theta$ in A und C bei 0,5, in B bei 0,75. Der Gewinn gegenüber festen Grenzen beträgt 0,6 (A), 1,3 (B) und 0,9 (C) Prozentpunkte. In D ist er null. Wandern die Grenzen voll mit, ist das in A und C sogar etwas schlechter als fest. \textbf{Das Optimum existiert, ist aber flach.} Mehr bringt die Anzahl: 11 statt 7 feste Klassen senken den Fehler um 3 bis 6 Punkte (A von 20,8 auf 14,6\,\%, B von 11,1 auf 7,4\,\%, C von 11,3 auf 8,5\,\%, D von 11,5 auf 7,7\,\%).
+
+\begin{figure}[h]\centering\includegraphics{abb/abb3.pdf}
+\caption{Fehler je Schaden bei fast unbegrenztem Bestand, $s=13$. $\theta$ gibt an, wie stark die Grenzen mit dem Median des Jahres wandern.}\label{fig:theta}\end{figure}
+
 
 \section{Beispieldaten}\label{sec:bsp}
 Pools 2014 bis 2023, ohne Sonderschäden, 3\,\% Inflation, $T=50$, Bootstrap über ganze Schäden mit 200 Ziehungen, in denen auch die Grenzen jedes Mal neu bestimmt werden (\texttt{analyse/beispiel.R}).
