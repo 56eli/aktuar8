@@ -53,6 +53,9 @@ klassen_be <- function(rows, G, end_of_tail, growth = 1, w = NULL, leer = c("mit
    sums <- function(x, i, m) { r <- numeric(m); a <- rowsum(x, i, reorder = FALSE); r[as.integer(rownames(a))] <- a; r }
    n <- sums(w, cell, K * D); mu <- sums(w * rows$Z[use] / tail_f(d, s, eot), cell, K * D)
    P <- sums(w, cell + (j - 1L) * K * D, K * D * K); dim(P) <- c(K * D, K)
+   # Eine einzige Klasse sagt nichts über die Höhe. Ist ihr Pool leer, kämen alle offenen Schäden in die oberste (mitte) oder unterste (nummer) Klasse.
+   einzeln <- which(lengths(G)[-1] == 1 & lengths(G)[pmin(2:s + 1L, s)] > 1 & n[2L + (seq_len(D) - 1L) * K] == 0) + 1L
+   if (length(einzeln)) warning("Jahr ", paste(einzeln, collapse = ", "), " hat keine offenen Zeilen und nur eine Klasse: Grenzen eines Nachbarjahrs verwenden")
    for (cc in which(n == 0)) {
       kk <- (cc - 1L) %% K + 1L; col <- (cc - 1L) %/% K + 2L     # Klasse + 1, Jahr
       ziel <- kk
@@ -107,6 +110,22 @@ zusammenlegen <- function(g, r, min_n) {
    }
 }
 
+# Dünne Jahre bekommen die Einteilung des nächstgelegenen Jahres mit genug Zeilen (bei Gleichstand des früheren); die Mindestbesetzung gilt in ihnen nicht.
+# Sonst blieben ihnen nur wenige Klassen, und kleine und große Schäden bekämen dort fast denselben Best Estimate. Dünn heißt: weniger offene Zeilen als
+# 35 (bei min_n = 5 reichen sie nicht für 7 Klassen), als 2 * min_n oder als die Hälfte des Medians der Jahre vor dem Tail. Die letzte Bedingung verhindert,
+# dass ein Jahr knapp über der festen Schwelle schlechter dasteht als knapp darunter; für Blöcke aus mehreren Jahren gilt sie nicht, sie sind verschieden lang.
+# Erreicht kein Jahr die Schwelle, gilt die Einteilung des vollsten. Bleibt so für alle Jahre nur eine Einteilung übrig, kommt eine Warnung.
+# g = Einteilungen der Jahre 2..s, n = offene Zeilen je Jahr, block = Nummer des Blocks je Jahr (es zählen die Zeilen des ganzen Blocks)
+duenne_jahre <- function(g, n, min_n, block = seq_along(n)) {
+   n <- ave(as.numeric(n), block, FUN = sum)
+   schwelle <- max(35, 2 * min_n, if (!anyDuplicated(block)) median(n[-length(n)]) / 2)
+   voll <- which(n >= min(schwelle, max(n, 1)))
+   if (length(voll)) for (y in setdiff(seq_along(n), voll)) g[[y]] <- g[[voll[which.min(abs(voll - y))]]]
+   if (length(unique(block[voll])) == 1 && length(unique(block)) > 1)
+      warning("zu wenige offene Zeilen für Klassen je Jahr: Die Einteilung von Jahr ", paste(unique(range(voll + 1L)), collapse = " bis "), " gilt für alle Jahre")
+   g
+}
+
 #' Wie classes_optimal() aus aktuar7 (gleiche Grenzen), aber über Matrizen und damit viel schneller. Liefert die Grenzen für 1..K Klassen;
 #' lässt min_n weniger als K zu, ist die Liste kürzer.
 optimale_grenzen <- function(reserves, K, lambda = .5, min_n = 20, grid = if (length(reserves) < 1000) 100 else 300) {
@@ -132,11 +151,14 @@ reserven_je_jahr <- function(rows, s, end_of_tail) {
    split(rows$R[i], structure(as.integer(pmin(rows$d[i], s)) - 1L, levels = as.character(2:s), class = "factor"))
 }
 
-# Median je Jahr, geglättet: ln Median als quadratisches Polynom in ln d, gewichtet mit der Zeilenzahl
+# Median je Jahr, geglättet: ln Median als quadratisches Polynom in ln d, gewichtet mit der Zeilenzahl.
+# Bei weniger als drei Jahren mit mindestens 5 Zeilen sinkt der Grad, ganz ohne solche Jahre wandern die Grenzen nicht.
 glatter_median <- function(rj, s, tail_d) {
-   n <- lengths(rj); x <- log(c(2:(s - 1), tail_d)); ok <- n >= 5
+   if (!is.finite(tail_d)) tail_d <- s                            # keine offenen Zeilen im Tail
+   n <- lengths(rj); x <- log(c(2:(s - 1), tail_d)); ok <- n >= 5; if (!any(ok)) return(rep(1, s - 1))
+   grad <- 0:min(2, sum(ok) - 1)
    m <- vapply(rj[ok], function(r) log(median(r)), 0); u <- x[ok]
-   exp(as.numeric(cbind(1, x, x^2) %*% lm.wfit(cbind(1, u, u^2), m, n[ok])$coefficients))
+   exp(as.numeric(outer(x, grad, `^`) %*% lm.wfit(outer(u, grad, `^`), m, n[ok])$coefficients))
 }
 
 #' Eine Form, je Jahr mit (geglätteter Median / mittlerer Median)^theta skaliert
@@ -148,8 +170,8 @@ klassen_skaliert <- function(rows, K, s, end_of_tail, min_n = 5, theta = 1, anza
    f <- (m / exp(weighted.mean(log(m), lengths(rj))))^theta
    if (is.null(anzahl)) anzahl <- rep(K, s - 1L)
    alle <- optimale_grenzen(unlist(Map(function(r, f) pmax(r / f, 1), rj, f)), max(anzahl))
-   c(list(NULL), lapply(seq_len(s - 1L), function(y) {
-      g <- nimm(alle, anzahl[y])[-1] * f[y]; zusammenlegen(c(1, g[g > 1]), rj[[y]], min_n) }))
+   c(list(NULL), duenne_jahre(lapply(seq_len(s - 1L), function(y) {
+      g <- nimm(alle, anzahl[y])[-1] * f[y]; zusammenlegen(c(1, g[g > 1]), rj[[y]], min_n) }), lengths(rj), min_n))
 }
 
 #' Zahl der Klassen je Jahr nach K_d ~ (A_d^2 n_d)^(1/3), im Mittel K. A_d = ln(95-%- / 5-%-Quantil), n_d = Poolzeilen
@@ -160,26 +182,30 @@ klassen_anzahl <- function(rows, K, s, end_of_tail) {
 }
 
 #' Feste Grenzen, nur zu dünne Klassen werden je Jahr zusammengelegt
-klassen_festmin <- function(rows, reserve_classes, s, end_of_tail, min_n = 5)
-   c(list(NULL), lapply(reserven_je_jahr(rows, s, end_of_tail), function(x) zusammenlegen(as.numeric(reserve_classes), x, min_n)))
+klassen_festmin <- function(rows, reserve_classes, s, end_of_tail, min_n = 5) {
+   rj <- reserven_je_jahr(rows, s, end_of_tail)
+   c(list(NULL), duenne_jahre(lapply(rj, function(x) zusammenlegen(as.numeric(reserve_classes), x, min_n)), lengths(rj), min_n))
+}
 
 #' Gleiche Anteile der Schäden je Jahr (Murphy/McLennan verallgemeinert). Die Anteile sind die der festen Einteilung über alle Jahre.
 klassen_quantil <- function(rows, K, s, end_of_tail, min_n = 5) {
    rj <- reserven_je_jahr(rows, s, end_of_tail); r <- unlist(rj)
    u <- vapply(nimm(optimale_grenzen(r, K), K)[-1], function(b) mean(r < b), 0)
-   c(list(NULL), lapply(rj, function(x) if (length(x) < 2 * min_n) 1 else zusammenlegen(unique(c(1, unname(quantile(x, u)))), x, min_n)))
+   c(list(NULL), duenne_jahre(lapply(rj, function(x) if (length(x) < 2 * min_n) 1 else zusammenlegen(unique(c(1, unname(quantile(x, u)))), x, min_n)), lengths(rj), min_n))
 }
 
 #' Gleiches Reservevolumen je Jahr
-klassen_volumen <- function(rows, K, s, end_of_tail, min_n = 5) c(list(NULL), lapply(reserven_je_jahr(rows, s, end_of_tail),
-   function(x) if (length(x) < 2 * min_n) 1 else zusammenlegen(classes_volume(x, K), x, min_n)))
+klassen_volumen <- function(rows, K, s, end_of_tail, min_n = 5) {
+   rj <- reserven_je_jahr(rows, s, end_of_tail)
+   c(list(NULL), duenne_jahre(lapply(rj, function(x) if (length(x) < 2 * min_n) 1 else zusammenlegen(classes_volume(x, K), x, min_n)), lengths(rj), min_n))
+}
 
 #' Je Block von Jahren eine eigene optimale Einteilung. bloecke = letztes Jahr jedes Blocks, das letzte ist s.
 #' bloecke = 2:s: freie Grenzen je Jahr; c(s - 1, s): eigene Einteilung nur im Tail; s: feste Grenzen
 klassen_block <- function(rows, K, s, end_of_tail, bloecke, min_n = 5) {
    rj <- reserven_je_jahr(rows, s, end_of_tail); b <- findInterval(2:s, bloecke, left.open = TRUE) + 1L
    je <- lapply(split(rj, b), function(l) nimm(optimale_grenzen(unlist(l), K, .5, min_n), K))
-   c(list(NULL), unname(je[b]))
+   c(list(NULL), duenne_jahre(unname(je[b]), lengths(rj), min_n, b))
 }
 
 #' Freie Grenzen, über Nachbarjahre gemittelt und zur festen Einteilung geschrumpft (alles in ln der Grenzen)
@@ -189,15 +215,16 @@ klassen_glatt <- function(rows, K, s, end_of_tail, min_n = 5, anteil = .5, h = 2
    if (is.null(frei)) frei <- klassen_block(rows, K, s, end_of_tail, 2:s, min_n)
    rj <- reserven_je_jahr(rows, s, end_of_tail); L <- length(fest); if (L == 1) return(klassen_fest(1, s))
    B <- vapply(frei[-1], function(g) if (length(g) == L) log(g[-1]) else rep(NA_real_, L - 1), numeric(L - 1)); dim(B) <- c(L - 1L, s - 1L)
-   c(list(NULL), lapply(seq_len(s - 1L), function(y) {
+   c(list(NULL), duenne_jahre(lapply(seq_len(s - 1L), function(y) {
       m <- rowMeans(B[, abs(seq_len(s - 1L) - y) <= h, drop = FALSE], na.rm = TRUE); m[is.nan(m)] <- log(fest[-1])[is.nan(m)]
-      zusammenlegen(c(1, exp(anteil * m + (1 - anteil) * log(fest[-1]))), rj[[y]], min_n) }))
+      zusammenlegen(c(1, exp(anteil * m + (1 - anteil) * log(fest[-1]))), rj[[y]], min_n) }), lengths(rj), min_n))
 }
 
-#' Zahlungsquote je Jahr mal Reserve, ganz ohne Klassen. Liefert a_d: Best Estimate = R * a_d
+#' Zahlungsquote je Jahr mal Reserve, ganz ohne Klassen. Liefert a_d: Best Estimate = R * a_d.
+#' Ein Jahr ohne offene Zeilen zählt wie ein leerer Pool: keine Zahlung, die Reserve bleibt.
 quote_be <- function(rows, s, end_of_tail, growth = 1) {
    r <- rows[rows$R >= 1 & rows$d <= end_of_tail, ]; y <- factor(pmin(r$d, s), 2:s); sm <- function(x) as.numeric(tapply(x, y, sum, default = 0))
-   R <- pmax(sm(r$R), 1e-9); p <- sm(r$Z / tail_f(r$d, s, end_of_tail)) / R; q <- sm(r$X) / R
+   R <- pmax(sm(r$R), 1e-9); p <- sm(r$Z / tail_f(r$d, s, end_of_tail)) / R; q <- sm(r$X) / R; q[table(y) == 0] <- 1
    a <- numeric(end_of_tail)
    for (y in seq(end_of_tail, 2)) { i <- min(y, s) - 1L; a[y - 1L] <- growth * (p[i] * tail_f(y, s, end_of_tail) + q[i] * a[y]) }
    a

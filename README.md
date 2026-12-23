@@ -7,7 +7,8 @@ Was sind Vorteile und Nachteile? Gibt es ein Optimum? Theoretisch hergeleitet un
 
 **Kurz:** Möglich ja, der Nutzen ist aber klein. Gegenüber den besten *festen* Klassen sinkt der Fehler je Schaden bei der Größe der Beispieldaten um 1,3 bis 2,9 Prozentpunkte (von rund 23 %), wenn
 Zahlungen proportional zur Reserve sind, sonst um höchstens rund 1. In den Beispieldaten ist kein Nutzen belegt. Ein Optimum gibt es für ein festes Kriterium, für den wahren Fehler ist es sehr flach.
-Mehr bringt die *Anzahl*: 11 bis 17 feste Klassen statt 5 oder 7. Wer weiter gehen will, gibt nur dem Tail eine eigene Einteilung.
+Mehr bringt in den künstlichen Beständen die *Anzahl*: 11 bis 17 feste Klassen statt 5 oder 7. Wer weiter gehen will, gibt nur dem Tail eine eigene Einteilung.
+Der Rückvergleich mit den Beispieldaten belegt für beides keinen Nutzen; 11 Klassen mit eigener Taileinteilung haben dort bei s = 13 einen größeren Fehler als 11 feste Klassen (+2,7 %, 1,9 Standardfehler), ohne die zehn einflussreichsten Schäden bleiben 0,9 %.
 
 ## Benutzen
 
@@ -44,6 +45,9 @@ Das Beispiel lässt die Sonderschäden der Vignette im Bestand und in den Pools;
 
 Aus dem Repo-Verzeichnis, Ergebnisse in `analyse/ergebnisse/`. `KERNE=2` setzt die Zahl der Prozesse. Laufzeiten auf einem ausgelasteten Server mit 2 Kernen.
 
+**Neu rechnen:** `sim_alle.sh` und `ausreisser.R` überspringen Einstellungen, deren Datei in `analyse/ergebnisse/teile/` liegt, und diese Dateien sind im Repo. Nach einer Änderung am Code deshalb
+zuerst `rm analyse/ergebnisse/teile/*.csv`, sonst bleiben die alten Zahlen stehen. Danach setzt ein abgebrochener Lauf wieder fort.
+
 | Skript | Inhalt | Dauer |
 |---|---|---|
 | `tests/test_klassen_je_jahr.R` | Formeln, leere Pools, Abgleich mit sicr 1.1.1 (ohne sicr übersprungen, mit Meldung) | rund 1 min |
@@ -53,6 +57,7 @@ Aus dem Repo-Verzeichnis, Ergebnisse in `analyse/ergebnisse/`. `KERNE=2` setzt d
 | `analyse/beispiel.R` | Beispieldaten: Bootstrap, Grenzen, Rückvergleich, Stabilität (braucht sicr) | rund 30 min |
 | `analyse/sim_alle.sh` | Hauptsimulation nach `analyse/plan.md`, 29 Einstellungen, setzt nach Abbruch fort | rund 2,5 h (2 Prozesse) |
 | `analyse/sim_sens.R` | Mindestbesetzung, leere Pools | 17 min (1 Prozess) |
+| `analyse/duenne_jahre.R` | Jahre mit wenigen offenen Zeilen, kleinstes Jahr aller Bestände | 6 min (2 Kerne) |
 | `analyse/ausreisser.R` | nachträgliche Prüfung: tragen einzelne Bestände das Ergebnis? (nach `auswertung.R`) | 38 min (2 Kerne) |
 | `analyse/auswertung.R`, `abbildungen.R` | Entscheidungsregel und Tabellen, Abbildungen (ggplot2), zuletzt | Sekunden |
 

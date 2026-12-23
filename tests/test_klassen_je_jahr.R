@@ -45,6 +45,46 @@ f <- as.numeric(classes_optimal(r$R[r$d <= T], 7, .5)); ok(all.equal(klassen_ska
 ok(fehlt(klassen_be(r, list(NULL, c(1, 5, 3), 1), T)) && fehlt(klassen_be(r, list(NULL, 2, 1), T)), "ungültige Grenzen brechen ab")
 a <- quote_be(r, 17, T, 1.03); ok(abs(sum(cl$R * a[pmin(cl$d, T)]) / sum(cl$v) - 1) < .25, "quote_be liegt in der Größenordnung der Wahrheit")
 
+# 5b. Jahr ohne offene Zeilen: Einteilung des Nachbarjahrs, keine Schäden in der falschen Klasse
+l <- r[!(r$d == 7 & r$R > 0), ]; j <- cl[cl$d <= 6, ]; fest <- as.numeric(classes_optimal(r$R[r$d <= T], 7, .5))
+G <- list(skaliert = klassen_skaliert(l, 7, s, T), quantil = klassen_quantil(l, 7, s, T), volumen = klassen_volumen(l, 7, s, T), festmin = klassen_festmin(l, fest, s, T),
+          frei = klassen_block(l, 7, s, T, 2:s), glatt = klassen_glatt(l, 7, s, T))
+for (g in names(G)) { v <- be_je_schaden(klassen_be(l, G[[g]], T, 1.03), j)
+   ok(identical(G[[g]][[7]], G[[g]][[6]]) && abs(sum(v) / sum(j$v) - 1) < .25, paste(g, ": Jahr 7 ohne offene Zeilen, Summe in der Größenordnung der Wahrheit")) }
+# Dünne Jahre (3, 12 und 34 Zeilen) ebenso: mit einer oder zwei Klassen im Jahr 7 läge der Fehler je Schaden weit über dem der festen Grenzen
+auf <- which(r$d == 7 & r$R > 0); fehler <- function(v) sqrt(mean((v - j$v)^2))
+for (m in c(3, 12, 34)) { set.seed(m); l <- r[-setdiff(auf, sample(auf, m)), ]; f0 <- fehler(be_je_schaden(klassen_be(l, klassen_fest(fest, s), T, 1.03), j))
+   G <- list(skaliert = klassen_skaliert(l, 7, s, T), quantil = klassen_quantil(l, 7, s, T), volumen = klassen_volumen(l, 7, s, T), festmin = klassen_festmin(l, fest, s, T),
+             frei = klassen_block(l, 7, s, T, 2:s), glatt = klassen_glatt(l, 7, s, T))
+   for (g in names(G)) ok(identical(G[[g]][[7]], G[[g]][[6]]) && fehler(be_je_schaden(klassen_be(l, G[[g]], T, 1.03), j)) < 1.4 * f0, paste(g, ": Jahr 7 mit", m, "offenen Zeilen, Fehler je Schaden wie bei festen Grenzen")) }
+g <- list(1, 2, 3, 4)
+ok(identical(duenne_jahre(g, c(34, 35, 0, 90), 5), list(2, 2, 2, 4)) && identical(duenne_jahre(g, c(39, 40, 0, 90), 20), list(2, 2, 2, 4)), "Schwelle: 35 Zeilen, mindestens 2 * min_n")
+ok(identical(suppressWarnings(duenne_jahre(g, c(3, 9, 0, 2), 5)), list(2, 2, 2, 2)) && identical(duenne_jahre(g, rep(0, 4), 5), g), "nur dünne Jahre: Einteilung des vollsten Jahres")
+# Knapp über 35 Zeilen gilt dasselbe, solange das Jahr weniger als halb so viele hat wie der Median der Jahre vor dem Tail; der volle Tail zählt dabei nicht
+set.seed(36); l <- r[-setdiff(auf, sample(auf, 36)), ]; ok(identical(klassen_block(l, 7, s, T, 2:s)[[7]], klassen_block(l, 7, s, T, 2:s)[[6]]), "36 Zeilen, unter dem halben Median: Einteilung des Nachbarjahrs")
+ok(identical(duenne_jahre(g, c(200, 99, 200, 200), 5), list(1, 1, 3, 4)) && identical(duenne_jahre(g, c(200, 100, 200, 200), 5), g) && identical(duenne_jahre(g[1:2], c(200, 5000), 5), g[1:2]), "Schwelle: halber Median")
+# Blöcke: Es zählen die Zeilen des ganzen Blocks, ohne die Regel vom halben Median
+ok(identical(duenne_jahre(g, c(20, 20, 20, 90), 5, c(1, 1, 1, 2)), g) && identical(duenne_jahre(g, c(400, 400, 60, 90), 5, c(1, 1, 2, 3)), g), "Schwelle bei Blöcken")
+l <- r[!(r$d < s & r$R > 0) | r$id %% 8 == 0, ]; G <- klassen_block(l, 7, s, T, c(s - 1, s)); ok(all(lengths(reserven_je_jahr(l, s, T))[-(s - 1)] < 35) && !identical(G[[2]], G[[s]]), "Block aus dünnen Jahren behält eine eigene Einteilung")
+# min_n kommt bei der Schwelle an: 36 Zeilen reichen bei min_n = 5, nicht bei 20 (alle Jahre etwa gleich dünn, damit der halbe Median nicht greift)
+l <- do.call(rbind, lapply(2:s, function(y) { x <- r[r$d == y & r$R > 0, ]; x[seq_len(if (y == 7) 36 else 60), ] })); lj <- reserven_je_jahr(l, s, T)
+for (m in c(5, 20)) { G <- list(skaliert = klassen_skaliert(l, 7, s, T, m), quantil = klassen_quantil(l, 7, s, T, m), volumen = klassen_volumen(l, 7, s, T, m), festmin = klassen_festmin(l, fest, s, T, m),
+                                frei = klassen_block(l, 7, s, T, 2:s, m), glatt = klassen_glatt(l, 7, s, T, m))
+   ok(all(vapply(G, function(x) identical(x[[7]], x[[6]]), NA) == (m == 20)), paste("36 Zeilen, min_n =", m, if (m == 20) ": Einteilung des Nachbarjahrs" else ": eigene Einteilung")) }
+# Überall zu wenige Zeilen: Es bleibt eine Einteilung für alle Jahre, das wird gemeldet
+meldet <- function(x) tryCatch({ x; FALSE }, warning = function(w) grepl("zu wenige offene Zeilen für Klassen je Jahr", conditionMessage(w)))
+l <- r[r$id %% 8 == 0, ]
+ok(meldet(klassen_block(l, 7, s, T, 2:s)) && meldet(klassen_quantil(l, 7, s, T)) && !meldet(klassen_block(l, 7, s, T, c(s - 1, s))) && !meldet(klassen_block(l, 7, s, T, s)) && !meldet(klassen_block(r, 7, s, T, 2:s)), "Warnung, wenn von den Klassen je Jahr nur eine Einteilung übrig bleibt")
+q <- data.frame(id = 1:4, d = c(2, 2, 4, 4), R = c(100, 1e6), Z = c(1, 1e4, 1, 5e5), X = c(100, 1e6, 0, 0)); g <- c(1, 500)
+warnt <- function(x) tryCatch({ x; FALSE }, warning = function(w) grepl("Jahr 3 hat keine offenen Zeilen", conditionMessage(w)))
+ok(warnt(klassen_be(q, list(NULL, g, 1, g), 4)) && !warnt(klassen_be(q, list(NULL, g, g, g), 4)) && !warnt(klassen_be(q, klassen_fest(1, 4), 4)), "leeres Jahr mit einer einzigen Klasse warnt")
+q <- data.frame(d = 2:4, R = 100, Z = 10, X = 90)
+ok(all.equal(quote_be(q[-2, ], 4, 4)[1:3], c(.19, .1, .1)), "quote_be: Jahr ohne offene Zeilen zahlt nichts, die Reserve bleibt")
+# Kleine Bestände: zwei Jahre reichen für eine Gerade, ohne Tailzeilen gelten die Grenzen des letzten Jahres mit Zeilen
+ok(all(lengths(klassen_skaliert(r, 7, 3, T, 0)[-1]) == 7), "skaliert mit s = 3: 7 Klassen, wenn keine zusammengelegt werden")
+G <- klassen_skaliert(r[r$d < s, ], 7, s, T); pruefe_klassen(G, s); ok(identical(G[[s]], G[[s - 1]]), "skaliert ohne Zeilen im Tail")
+ok(identical(glatter_median(rep(list(c(1, 2)), 3), 4, 4), rep(1, 3)), "glatter_median ohne Jahr mit 5 Zeilen: keine Wanderung")
+
 # 6. unverändertes sicr 1.1.1 mit überschriebenen Klassennummern
 da <- requireNamespace("sicr", quietly = TRUE)
 if (!da && Sys.getenv("SICR_TEST") == "pflicht") stop("sicr ist nicht installiert")

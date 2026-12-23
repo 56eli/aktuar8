@@ -30,21 +30,31 @@ if ("grenzen" %in% was) {
 }
 
 if ("rueck" %in% was) {
-   h <- 5; hist <- pool_rows(ecd, 1989:last)
-   # Zahlungen der nächsten h Jahre je Schaden, ohne Inflation (indexierte Beträge)
+   # Je Schaden, offen am Stichtag t = 2003..2018: Vorhersage der Zahlungen der nächsten h Jahre gegen die tatsächlichen, ohne Inflation (indexierte Beträge).
+   # Mit und ohne Sonderschäden (in Pools, Bestand und Zahlungen). rmse = Fehler je offenem Schaden in Tsd. Euro, *_diff gegen festK mit gleichem K, *_zu7 gegen
+   # festK mit 7 Klassen. ohne_10 = rmse_diff ohne die zehn Schäden mit dem größten Einfluss darauf. se_*: Bootstrap über ganze Schäden (B = 2000) bei festen Vorhersagen, enthält also nicht die Unsicherheit der Pools.
+   h <- 5; B <- 2000
    vor <- function(r, G, cl) { s <- length(G); f <- klassen_be(r, G, TT); K <- nrow(f$V); v <- numeric(nrow(cl))
       for (d0 in unique(cl$d)) if (d0 < TT) { i <- cl$d == d0; Vh <- numeric(K)
          for (y in seq(min(TT, d0 + h), d0 + 1)) { c0 <- min(y, s); Vh <- f$mu[, c0] * tail_f(y, s, TT) + f$P[seq_len(K) + (c0 - 2L) * K, ] %*% Vh }
          v[i] <- Vh[klasse_im_jahr(cl$R[i], cl$d[i] + 1L, G) + 1L] }
       v }
-   x <- do.call(rbind, mclapply(2003:2018, function(t) { e <- ecd[ecd$Large_since <= t, ]; r <- pool_rows(e, (t - 9):t); cl <- current_claims(e, t); z <- hist[hist$cal > t & hist$cal <= t + h, ]
-      ist <- rowsum(z$Z, z$id)[, 1][cl$id]; ist[is.na(ist)] <- 0; gr <- cl$R >= quantile(cl$R[cl$R > 0], .9)
-      do.call(rbind, lapply(c(13, 17), function(s) do.call(rbind, lapply(c(7, 11), function(K) { G <- alle_v(r, K, s)
-         do.call(rbind, lapply(names(G), function(n) { v <- vor(r, G[[n]], cl); data.frame(t, s, K, variante = n, ist = sum(ist), soll = sum(v), ist_gross = sum(ist[gr]), soll_gross = sum(v[gr]), sq = sum((v - ist)^2)) })) })))) }, mc.cores = KERNE))
-   f <- x[x$variante == "festK", ]; x$d_sq <- x$sq - f$sq[match(paste(x$t, x$s, x$K), paste(f$t, f$s, f$K))]
-   a <- do.call(rbind, lapply(split(x, list(x$variante, x$K, x$s)), function(z) data.frame(z[1, c("s", "K", "variante")], summe = 100 * (sum(z$soll) / sum(z$ist) - 1), gross = 100 * (sum(z$soll_gross) / sum(z$ist_gross) - 1),
-      rmse = sqrt(sum(z$sq)) / 1e6, besser_als_fest = sum(z$d_sq < 0), stichtage = nrow(z), row.names = NULL)))
-   a$rmse_diff <- a$rmse - a$rmse[match(paste(a$s, a$K, "festK"), paste(a$s, a$K, a$variante))]; rownames(a) <- NULL; aus(a, "beispiel_rueckvergleich")
+   rueck <- function(ohne) { hist <- pool_rows(ecd, 1989:last, ohne)
+      x <- do.call(rbind, mclapply(2003:2018, function(t) { e <- ecd[ecd$Large_since <= t, ]; r <- pool_rows(e, (t - 9):t, ohne); cl <- current_claims(e, t); cl <- cl[cl$R > 0 & !cl$id %in% ohne, ]
+         z <- hist[hist$cal > t & hist$cal <= t + h, ]; ist <- rowsum(z$Z, z$id)[, 1][cl$id]; ist[is.na(ist)] <- 0; gr <- cl$R >= quantile(cl$R, .9)
+         do.call(rbind, lapply(c(13, 17), function(s) do.call(rbind, lapply(c(7, 11), function(K) { G <- alle_v(r, K, s)
+            do.call(rbind, lapply(names(G), function(n) data.frame(t, id = cl$id, s, K, variante = n, gr, ist = unname(ist), soll = vor(r, G[[n]], cl)))) })))) }, mc.cores = KERNE))
+      ids <- unique(x$id); set.seed(1); w <- cbind(1, replicate(B, tabulate(sample.int(length(ids), replace = TRUE), length(ids))))      # Spalte 1 = die Daten selbst
+      do.call(rbind, lapply(c(13, 17), function(s) { x <- x[x$s == s, ]; zelle <- unique(x[c("K", "variante")]); g <- match(paste(x$K, x$variante), paste(zelle$K, zelle$variante))
+         sm <- function(v) { m <- matrix(0, length(ids), nrow(zelle)); i <- cbind(match(x$id, ids), g); a <- rowsum(v, (i[, 2] - 1) * length(ids) + i[, 1]); m[as.integer(rownames(a))] <- a; crossprod(m, w) }     # Zellen x Ziehungen
+         n <- sm(rep(1, nrow(x))); rm <- sqrt(sm((x$soll - x$ist)^2) / n) / 1e3; bias <- function(i) 100 * (sm(x$soll * i) / sm(x$ist * i) - 1); ge <- bias(x$gr)
+         f <- match(paste(zelle$K, "festK"), paste(zelle$K, zelle$variante)); f7 <- rep(which(zelle$K == 7 & zelle$variante == "festK"), nrow(zelle)); se <- function(a) apply(a[, -1], 1, sd)
+         sq <- rowsum((x$soll - x$ist)^2, paste(x$t, x$K, x$variante)); q <- function(v) vapply(seq_len(nrow(zelle)), function(i) sum(sq[paste(2003:2018, zelle$K[i], zelle$variante[i]), 1] < sq[paste(2003:2018, zelle$K[i], v), 1]), 0)
+         e <- matrix(0, length(ids), nrow(zelle)); a <- rowsum((x$soll - x$ist)^2, (g - 1) * length(ids) + match(x$id, ids)); e[as.integer(rownames(a))] <- a; ni <- tabulate(match(x$id[g == 1], ids), length(ids))
+         ohne_10 <- vapply(seq_len(nrow(zelle)), function(i) { weg <- order(-abs(e[, i] - e[, f[i]]))[1:10]; (sqrt(sum(e[-weg, i])) - sqrt(sum(e[-weg, f[i]]))) / sqrt(sum(ni[-weg])) / 1e3 }, 0)
+         data.frame(sonderschaeden = if (length(ohne)) "ohne" else "mit", s, zelle, schaeden = n[, 1], summe = bias(TRUE)[, 1], gross = ge[, 1], rmse = rm[, 1], rmse_diff = (rm - rm[f, ])[, 1], se_diff = se(rm - rm[f, ]), ohne_10,
+            rmse_zu7 = (rm - rm[f7, ])[, 1], se_zu7 = se(rm - rm[f7, ]), gross_zu7 = (ge - ge[f7, ])[, 1], se_gross_zu7 = se(ge - ge[f7, ]), besser_als_fest = q("festK"), stichtage = 16, row.names = NULL) })) }
+   a <- rbind(rueck(special), rueck(NULL)); aus(a[order(a$sonderschaeden == "mit", a$s, a$K, tolower(a$variante)), ], "beispiel_rueckvergleich")
 }
 
 if ("stabil" %in% was) {
@@ -55,7 +65,7 @@ if ("stabil" %in% was) {
          do.call(rbind, lapply(names(G0), function(n) { a <- be_je_schaden(klassen_be(r0, G0[[n]], TT, growth), cl); b <- be_je_schaden(klassen_be(r1, G1[[n]], TT, growth), cl)
             data.frame(t, K, variante = n, summe = abs(sum(b) / sum(a) - 1), je_schaden = sum(abs(b - a)) / sum(a), klasse = mean(klasse_im_jahr(cl$R, cl$d + 1, G0[[n]]) != klasse_im_jahr(cl$R, cl$d + 1, G1[[n]])),
                alter = mean(klasse_im_jahr(cl$R, cl$d + 1, G0[[n]]) != klasse_im_jahr(cl$R, cl$d + 2, G0[[n]]))) })) })) }, mc.cores = KERNE))
-   a <- aggregate(100 * cbind(summe, je_schaden, klasse, alter) ~ variante + K, x, mean); aus(a, "beispiel_stabilitaet")
+   a <- aggregate(100 * cbind(summe, je_schaden, klasse, alter) ~ variante + K, x, mean); aus(a[order(a$K, tolower(a$variante)), ], "beispiel_stabilitaet")
 }
 
 if ("hoehe" %in% was) {
