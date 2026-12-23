@@ -1,121 +1,181 @@
 "art","welt","variante","besser","gleich","schlechter"
-"bestes K","A","block",3,2,0
-"K = 7","A","block",5,0,0
-"bestes K","B","block",3,2,0
-"K = 7","B","block",5,0,0
-"bestes K","C","block",1,4,0
-"K = 7","C","block",3,2,0
-"bestes K","D","block",1,4,0
-"K = 7","D","block",0,5,0
-"bestes K","A","fest5",0,0,5
+"bestes K","A","block",4,3,0
+"K = 7","A","block",7,0,0
+"bestes K","A_lang","block",0,2,0
+"K = 7","A_lang","block",0,2,0
+"bestes K","A7","block",1,1,0
+"K = 7","A7","block",2,0,0
+"bestes K","B","block",3,3,0
+"K = 7","B","block",6,0,0
+"bestes K","C","block",1,5,0
+"K = 7","C","block",4,2,0
+"bestes K","D","block",1,5,0
+"K = 7","D","block",0,6,0
+"bestes K","A","fest5",0,0,7
 "K = 7","A","fest5",0,0,0
-"bestes K","B","fest5",0,0,5
+"bestes K","A_lang","fest5",0,0,2
+"K = 7","A_lang","fest5",0,0,0
+"bestes K","A7","fest5",0,0,2
+"K = 7","A7","fest5",0,0,0
+"bestes K","B","fest5",0,0,6
 "K = 7","B","fest5",0,0,0
-"bestes K","C","fest5",0,0,5
+"bestes K","C","fest5",0,0,6
 "K = 7","C","fest5",0,0,0
-"bestes K","D","fest5",0,0,5
+"bestes K","D","fest5",0,0,6
 "K = 7","D","fest5",0,0,0
-"bestes K","A","fest7",0,2,3
-"K = 7","A","fest7",0,4,1
-"bestes K","B","fest7",0,2,3
-"K = 7","B","fest7",0,5,0
-"bestes K","C","fest7",1,1,3
-"K = 7","C","fest7",0,5,0
-"bestes K","D","fest7",0,0,5
-"K = 7","D","fest7",0,1,4
-"bestes K","A","festmin",2,3,0
-"K = 7","A","festmin",0,4,1
-"bestes K","B","festmin",2,3,0
-"K = 7","B","festmin",0,5,0
-"bestes K","C","festmin",2,3,0
-"K = 7","C","festmin",0,5,0
-"bestes K","D","festmin",0,5,0
-"K = 7","D","festmin",0,5,0
-"bestes K","A","frei",1,4,0
-"K = 7","A","frei",4,1,0
-"bestes K","B","frei",3,2,0
-"K = 7","B","frei",5,0,0
-"bestes K","C","frei",1,4,0
-"K = 7","C","frei",3,2,0
-"bestes K","D","frei",0,5,0
-"K = 7","D","frei",0,5,0
-"bestes K","A","glatt",2,3,0
-"K = 7","A","glatt",0,5,0
-"bestes K","B","glatt",3,2,0
-"K = 7","B","glatt",2,3,0
-"bestes K","C","glatt",2,3,0
-"K = 7","C","glatt",1,4,0
-"bestes K","D","glatt",0,5,0
-"K = 7","D","glatt",0,5,0
-"bestes K","A","Kd",2,3,0
-"K = 7","A","Kd",0,3,2
-"bestes K","B","Kd",2,3,0
-"K = 7","B","Kd",1,4,0
-"bestes K","C","Kd",1,4,0
-"K = 7","C","Kd",0,4,1
-"bestes K","D","Kd",0,5,0
-"K = 7","D","Kd",1,4,0
-"bestes K","A","orakel",1,4,0
-"K = 7","A","orakel",4,1,0
-"bestes K","B","orakel",3,2,0
-"K = 7","B","orakel",5,0,0
-"bestes K","C","orakel",2,3,0
-"K = 7","C","orakel",4,1,0
-"bestes K","D","orakel",0,5,0
-"K = 7","D","orakel",0,5,0
-"bestes K","A","quantil",2,3,0
-"K = 7","A","quantil",4,1,0
-"bestes K","B","quantil",3,2,0
-"K = 7","B","quantil",2,3,0
-"bestes K","C","quantil",1,4,0
-"K = 7","C","quantil",1,4,0
-"bestes K","D","quantil",0,5,0
-"K = 7","D","quantil",0,5,0
-"bestes K","A","quote",5,0,0
+"bestes K","A","fest7",0,2,5
+"K = 7","A","fest7",0,6,1
+"bestes K","A_lang","fest7",0,0,2
+"K = 7","A_lang","fest7",0,2,0
+"bestes K","A7","fest7",0,0,2
+"K = 7","A7","fest7",0,2,0
+"bestes K","B","fest7",0,2,4
+"K = 7","B","fest7",0,6,0
+"bestes K","C","fest7",1,1,4
+"K = 7","C","fest7",0,6,0
+"bestes K","D","fest7",0,0,6
+"K = 7","D","fest7",0,1,5
+"bestes K","A","festmin",2,5,0
+"K = 7","A","festmin",0,6,1
+"bestes K","A_lang","festmin",1,1,0
+"K = 7","A_lang","festmin",0,2,0
+"bestes K","A7","festmin",1,1,0
+"K = 7","A7","festmin",0,2,0
+"bestes K","B","festmin",2,4,0
+"K = 7","B","festmin",0,6,0
+"bestes K","C","festmin",2,4,0
+"K = 7","C","festmin",0,6,0
+"bestes K","D","festmin",0,6,0
+"K = 7","D","festmin",0,6,0
+"bestes K","A","frei",1,6,0
+"K = 7","A","frei",5,2,0
+"bestes K","A_lang","frei",1,1,0
+"K = 7","A_lang","frei",0,2,0
+"bestes K","A7","frei",1,1,0
+"K = 7","A7","frei",1,1,0
+"bestes K","B","frei",3,3,0
+"K = 7","B","frei",6,0,0
+"bestes K","C","frei",1,5,0
+"K = 7","C","frei",4,2,0
+"bestes K","D","frei",0,6,0
+"K = 7","D","frei",0,6,0
+"bestes K","A","glatt",2,5,0
+"K = 7","A","glatt",2,5,0
+"bestes K","A_lang","glatt",0,2,0
+"K = 7","A_lang","glatt",0,2,0
+"bestes K","A7","glatt",1,1,0
+"K = 7","A7","glatt",0,2,0
+"bestes K","B","glatt",3,3,0
+"K = 7","B","glatt",2,4,0
+"bestes K","C","glatt",2,4,0
+"K = 7","C","glatt",1,5,0
+"bestes K","D","glatt",0,6,0
+"K = 7","D","glatt",0,6,0
+"bestes K","A","Kd",2,5,0
+"K = 7","A","Kd",0,4,3
+"bestes K","A_lang","Kd",0,2,0
+"K = 7","A_lang","Kd",0,2,0
+"bestes K","A7","Kd",1,1,0
+"K = 7","A7","Kd",0,0,2
+"bestes K","B","Kd",2,4,0
+"K = 7","B","Kd",1,5,0
+"bestes K","C","Kd",1,5,0
+"K = 7","C","Kd",0,5,1
+"bestes K","D","Kd",0,6,0
+"K = 7","D","Kd",2,4,0
+"bestes K","A","orakel",1,6,0
+"K = 7","A","orakel",6,1,0
+"bestes K","A_lang","orakel",0,2,0
+"K = 7","A_lang","orakel",0,2,0
+"bestes K","A7","orakel",0,2,0
+"K = 7","A7","orakel",0,2,0
+"bestes K","B","orakel",3,3,0
+"K = 7","B","orakel",6,0,0
+"bestes K","C","orakel",2,4,0
+"K = 7","C","orakel",5,1,0
+"bestes K","D","orakel",0,6,0
+"K = 7","D","orakel",0,6,0
+"bestes K","A","quantil",2,5,0
+"K = 7","A","quantil",6,1,0
+"bestes K","A_lang","quantil",0,2,0
+"K = 7","A_lang","quantil",0,2,0
+"bestes K","A7","quantil",2,0,0
+"K = 7","A7","quantil",0,2,0
+"bestes K","B","quantil",3,3,0
+"K = 7","B","quantil",2,4,0
+"bestes K","C","quantil",1,5,0
+"K = 7","C","quantil",1,5,0
+"bestes K","D","quantil",0,6,0
+"K = 7","D","quantil",0,6,0
+"bestes K","A","quote",7,0,0
 "K = 7","A","quote",0,0,0
-"bestes K","B","quote",0,0,5
+"bestes K","A_lang","quote",2,0,0
+"K = 7","A_lang","quote",0,0,0
+"bestes K","A7","quote",2,0,0
+"K = 7","A7","quote",0,0,0
+"bestes K","B","quote",0,0,6
 "K = 7","B","quote",0,0,0
-"bestes K","C","quote",0,0,5
+"bestes K","C","quote",0,0,6
 "K = 7","C","quote",0,0,0
-"bestes K","D","quote",0,0,5
+"bestes K","D","quote",0,0,6
 "K = 7","D","quote",0,0,0
-"bestes K","A","skal_0.5",2,3,0
-"K = 7","A","skal_0.5",0,5,0
-"bestes K","B","skal_0.5",2,3,0
-"K = 7","B","skal_0.5",3,2,0
-"bestes K","C","skal_0.5",1,4,0
-"K = 7","C","skal_0.5",1,4,0
-"bestes K","D","skal_0.5",0,5,0
-"K = 7","D","skal_0.5",0,5,0
-"bestes K","A","skal_1.5",2,3,0
-"K = 7","A","skal_1.5",0,0,5
-"bestes K","B","skal_1.5",3,2,0
-"K = 7","B","skal_1.5",0,5,0
-"bestes K","C","skal_1.5",2,3,0
-"K = 7","C","skal_1.5",0,0,5
-"bestes K","D","skal_1.5",0,5,0
-"K = 7","D","skal_1.5",0,5,0
-"bestes K","A","skaliert",2,3,0
-"K = 7","A","skaliert",0,3,2
-"bestes K","B","skaliert",3,2,0
-"K = 7","B","skaliert",2,3,0
-"bestes K","C","skaliert",2,3,0
-"K = 7","C","skaliert",0,5,0
-"bestes K","D","skaliert",0,5,0
-"K = 7","D","skaliert",0,5,0
-"bestes K","A","tail",3,2,0
-"K = 7","A","tail",5,0,0
-"bestes K","B","tail",3,2,0
-"K = 7","B","tail",2,3,0
-"bestes K","C","tail",1,4,0
-"K = 7","C","tail",1,4,0
-"bestes K","D","tail",0,5,0
-"K = 7","D","tail",0,5,0
-"bestes K","A","volumen",2,3,0
-"K = 7","A","volumen",4,1,0
-"bestes K","B","volumen",0,4,1
-"K = 7","B","volumen",0,2,3
-"bestes K","C","volumen",1,1,3
-"K = 7","C","volumen",0,1,4
-"bestes K","D","volumen",0,5,0
-"K = 7","D","volumen",0,0,5
+"bestes K","A","skal_0.5",2,5,0
+"K = 7","A","skal_0.5",0,7,0
+"bestes K","A_lang","skal_0.5",0,2,0
+"K = 7","A_lang","skal_0.5",0,2,0
+"bestes K","A7","skal_0.5",1,1,0
+"K = 7","A7","skal_0.5",0,2,0
+"bestes K","B","skal_0.5",2,4,0
+"K = 7","B","skal_0.5",3,3,0
+"bestes K","C","skal_0.5",1,5,0
+"K = 7","C","skal_0.5",1,5,0
+"bestes K","D","skal_0.5",0,6,0
+"K = 7","D","skal_0.5",0,6,0
+"bestes K","A","skal_1.5",2,5,0
+"K = 7","A","skal_1.5",0,0,7
+"bestes K","A_lang","skal_1.5",0,2,0
+"K = 7","A_lang","skal_1.5",0,2,0
+"bestes K","A7","skal_1.5",1,1,0
+"K = 7","A7","skal_1.5",0,0,2
+"bestes K","B","skal_1.5",3,3,0
+"K = 7","B","skal_1.5",0,6,0
+"bestes K","C","skal_1.5",2,4,0
+"K = 7","C","skal_1.5",0,0,6
+"bestes K","D","skal_1.5",0,6,0
+"K = 7","D","skal_1.5",0,6,0
+"bestes K","A","skaliert",2,5,0
+"K = 7","A","skaliert",0,5,2
+"bestes K","A_lang","skaliert",0,2,0
+"K = 7","A_lang","skaliert",0,2,0
+"bestes K","A7","skaliert",1,1,0
+"K = 7","A7","skaliert",0,0,2
+"bestes K","B","skaliert",3,3,0
+"K = 7","B","skaliert",2,4,0
+"bestes K","C","skaliert",2,4,0
+"K = 7","C","skaliert",0,6,0
+"bestes K","D","skaliert",0,6,0
+"K = 7","D","skaliert",0,6,0
+"bestes K","A","tail",3,4,0
+"K = 7","A","tail",7,0,0
+"bestes K","A_lang","tail",0,2,0
+"K = 7","A_lang","tail",0,2,0
+"bestes K","A7","tail",1,1,0
+"K = 7","A7","tail",2,0,0
+"bestes K","B","tail",3,3,0
+"K = 7","B","tail",2,4,0
+"bestes K","C","tail",1,5,0
+"K = 7","C","tail",1,5,0
+"bestes K","D","tail",0,6,0
+"K = 7","D","tail",0,6,0
+"bestes K","A","volumen",2,5,0
+"K = 7","A","volumen",6,1,0
+"bestes K","A_lang","volumen",0,2,0
+"K = 7","A_lang","volumen",0,2,0
+"bestes K","A7","volumen",0,1,1
+"K = 7","A7","volumen",0,2,0
+"bestes K","B","volumen",0,4,2
+"K = 7","B","volumen",0,2,4
+"bestes K","C","volumen",1,1,4
+"K = 7","C","volumen",0,1,5
+"bestes K","D","volumen",0,6,0
+"K = 7","D","volumen",0,1,5
