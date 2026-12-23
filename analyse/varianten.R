@@ -12,6 +12,8 @@ optimale_grenzen <- function(reserves, K, lambda = .5, min_n = 20, grid = if (le
    a <- .merk[[s]]$alle; a[seq_len(min(K, length(a)))]
 }
 rmse <- function(x) sqrt(mean(x^2))
+# erst unter .tmp schreiben, dann umbenennen: ein abgebrochener Lauf hinterlässt keine halbe Datei, die später als fertig gilt
+schreib <- function(x, ziel) { tmp <- paste0(ziel, ".tmp"); write.csv(x, tmp, row.names = FALSE); stopifnot(file.rename(tmp, ziel)) }
 Ks <- c(3, 5, 7, 9, 11, 14, 17, 20, 25)
 thetas <- c(.5, 1, 1.5)
 
@@ -27,7 +29,7 @@ varianten <- function(r, K, s, O = NULL, min_n = 5, voll = TRUE) {
              volumen = klassen_volumen(r, K, s, TT, min_n), frei = frei, glatt = klassen_glatt(r, K, s, TT, min_n, .5, 2, frei),
              Kd = klassen_skaliert(r, K, s, TT, min_n, 1, klassen_anzahl(r, K, s, TT)))
    for (t in thetas) v[[if (t == 1) "skaliert" else paste0("skal_", t)]] <- klassen_skaliert(r, K, s, TT, min_n, t)
-   if (!is.null(O)) v$orakel <- c(list(NULL), unname(Map(function(a, x) zusammenlegen(nimm(a, K), x, min_n), O, rj)))
+   if (!is.null(O)) v$orakel <- c(list(NULL), leere_jahre(unname(Map(function(a, x) zusammenlegen(nimm(a, K), x, min_n), O, rj)), lengths(rj)))
    v
 }
 

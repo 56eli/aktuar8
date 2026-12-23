@@ -45,6 +45,22 @@ f <- as.numeric(classes_optimal(r$R[r$d <= T], 7, .5)); ok(all.equal(klassen_ska
 ok(fehlt(klassen_be(r, list(NULL, c(1, 5, 3), 1), T)) && fehlt(klassen_be(r, list(NULL, 2, 1), T)), "ungültige Grenzen brechen ab")
 a <- quote_be(r, 17, T, 1.03); ok(abs(sum(cl$R * a[pmin(cl$d, T)]) / sum(cl$v) - 1) < .25, "quote_be liegt in der Größenordnung der Wahrheit")
 
+# 5b. Jahr ohne offene Zeilen: Einteilung des Nachbarjahrs, keine Schäden in der falschen Klasse
+l <- r[!(r$d == 7 & r$R > 0), ]; j <- cl[cl$d <= 6, ]; fest <- as.numeric(classes_optimal(r$R[r$d <= T], 7, .5))
+G <- list(skaliert = klassen_skaliert(l, 7, s, T), quantil = klassen_quantil(l, 7, s, T), volumen = klassen_volumen(l, 7, s, T), festmin = klassen_festmin(l, fest, s, T),
+          frei = klassen_block(l, 7, s, T, 2:s), glatt = klassen_glatt(l, 7, s, T))
+for (g in names(G)) { v <- be_je_schaden(klassen_be(l, G[[g]], T, 1.03), j)
+   ok(identical(G[[g]][[7]], G[[g]][[6]]) && abs(sum(v) / sum(j$v) - 1) < .25, paste(g, ": Jahr 7 ohne offene Zeilen, Summe in der Größenordnung der Wahrheit")) }
+q <- data.frame(id = 1:4, d = c(2, 2, 4, 4), R = c(100, 1e6), Z = c(1, 1e4, 1, 5e5), X = c(100, 1e6, 0, 0)); g <- c(1, 500)
+warnt <- function(x) tryCatch({ x; FALSE }, warning = function(w) grepl("Jahr 3 hat keine offenen Zeilen", conditionMessage(w)))
+ok(warnt(klassen_be(q, list(NULL, g, 1, g), 4)) && !warnt(klassen_be(q, list(NULL, g, g, g), 4)) && !warnt(klassen_be(q, klassen_fest(1, 4), 4)), "leeres Jahr mit einer einzigen Klasse warnt")
+q <- data.frame(d = 2:4, R = 100, Z = 10, X = 90)
+ok(all.equal(quote_be(q[-2, ], 4, 4)[1:3], c(.19, .1, .1)), "quote_be: Jahr ohne offene Zeilen zahlt nichts, die Reserve bleibt")
+# Kleine Bestände: zwei Jahre reichen für eine Gerade, ohne Tailzeilen gelten die Grenzen des letzten Jahres mit Zeilen
+ok(all(lengths(klassen_skaliert(r, 7, 3, T, 0)[-1]) == 7), "skaliert mit s = 3: 7 Klassen, wenn keine zusammengelegt werden")
+G <- klassen_skaliert(r[r$d < s, ], 7, s, T); pruefe_klassen(G, s); ok(identical(G[[s]], G[[s - 1]]), "skaliert ohne Zeilen im Tail")
+ok(identical(glatter_median(rep(list(c(1, 2)), 3), 4, 4), rep(1, 3)), "glatter_median ohne Jahr mit 5 Zeilen: keine Wanderung")
+
 # 6. unverändertes sicr 1.1.1 mit überschriebenen Klassennummern
 da <- requireNamespace("sicr", quietly = TRUE)
 if (!da && Sys.getenv("SICR_TEST") == "pflicht") stop("sicr ist nicht installiert")
