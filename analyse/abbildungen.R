@@ -5,7 +5,7 @@ th <- theme_minimal(base_size = 9) + theme(panel.grid.minor = element_blank(), p
    axis.text = element_text(colour = mut), axis.title = element_text(colour = mut), strip.text = element_text(colour = ink, face = "bold", hjust = 0),
    legend.position = "top", legend.justification = "left", legend.title = element_text(colour = mut), legend.margin = margin(0, 0, 0, 0), panel.spacing = unit(12, "pt"))
 sp <- function(n, p, h) ggsave(paste0("paper/abb/", n, ".pdf"), p, width = 6.3, height = h, device = cairo_pdf)
-welten <- c(A = "A: proportional", B = "B: absolute Höhe", C = "C: Rang im Jahr", D = "D: keine Verschiebung"); wf <- function(x) factor(x, names(welten), welten)
+welten <- c(A = "A: proportional", B = "B: absolute Höhe", C = "C: Rang im Jahr", D = "D: gleiche Lage"); wf <- function(x) factor(x, names(welten), welten)
 
 # 1 Lage der Reserven und drei Einteilungen, Beispieldaten
 g <- lies("beispiel_grenzen"); g <- g[g$klasse > 1, ]; l <- lies("theorie_anzahl"); l$x <- c(2:12, 13)

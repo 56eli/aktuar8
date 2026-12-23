@@ -62,4 +62,13 @@ if (da) {
    rechne(c(list(NULL), lapply(fak, function(f) c(1, rc_vig[-1] * f))), "5 Klassen, Grenzen je Jahr skaliert, s = 17")
    rechne(c(list(NULL), lapply(2:13, function(y) if (y < 5) c(1, 5e5) else if (y < 9) c(1, 1e5, 3e5, 6e5, 1.2e6, 2e6) else c(1, 1e5, 8e5))), "K_d = 2, 6, 3, s = 13")
 }
+# 7. Codebeispiel aus dem README: läuft ohne Warnung und trifft den exakten Wert
+if (da) {
+   z <- readLines("README.md", encoding = "UTF-8"); a <- which(z == "```r")[1]; b <- a + which(z[-seq_len(a)] == "```")[1]; stopifnot(!is.na(b))
+   u <- new.env(); options(warn = 2); eval(parse(text = z[(a + 1):(b - 1)], encoding = "UTF-8"), u); options(warn = 0)
+   # Die Summe hängt kaum an den Klassen (Satz 3), deshalb auch die größten 10 % der Schäden vergleichen
+   x <- rowSums(u$sim[, , "Claim_payments"][u$liste$Claim_id, ]); cl <- current_claims(u$ecd, 2023, 1989); top <- cl$R >= quantile(cl$R[cl$R > 0], .9)
+   a <- c(sum(u$be) / u$summe_sicr, sum(u$be[top]) / sum(x[cl$id[top]])); cat("README: exakt / sicr, Summe und größte 10 %:", a, "\n")
+   ok(all(abs(a - 1) < c(.03, .10)), "Codebeispiel im README: sicr = klassen_be")
+}
 cat("alle Tests bestanden\n")

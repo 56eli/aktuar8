@@ -10,7 +10,7 @@
 - Literatur nachgeschlagen (DAV 2025, Murphy/McLennan 2006, Fella u. a. 2019, Bally/Pagès 2003, Kemeny/Snell über eine Vorlesung).
 
 ## Nächster Schritt
-Nach den Teilen `eval_*`: `Rscript analyse/auswertung.R`, dann `sim_sens.R`, `abbildungen.R`, Paper, README, Draft-PR.
+Paper: Abschnitte Simulation, Vor- und Nachteile, Empfehlung und Seite 1 fehlen noch (Platzhalter `%%…%%`), README ebenso. Nach den Teilen `eval_*`: `sim_sens.R`, `auswertung.R`, `abbildungen.R`, dann Draft-PR und Gegenprüfung.
 
 ## Laufende Rechnungen
 `sh analyse/sim_alle.sh`, Teile in `analyse/ergebnisse/teile/`.
@@ -25,7 +25,7 @@ Nach den Teilen `eval_*`: `Rscript analyse/auswertung.R`, dann `sim_sens.R`, `ab
 - Nichts.
 
 ## Vorläufige Antwort
-Stand 23.12.2026, 00:17 UTC, Hauptsimulation erst für Welt A und B (Größe wie Beispieldaten, s = 13); kann sich noch ändern.
-- **F1:** Welt A: 1,4 bis 2,9 Prozentpunkte weniger Fehler je Schaden als `festK` (22,7 %). Welt B: höchstens 0,8, also „gleich“ nach der Regel (`sim_haupt.csv`). Beispieldaten: keine Differenz im Best Estimate über 2 Bootstrap-Fehlern (`beispiel_be.csv`), Rückvergleich ohne klaren Nutzen.
+Stand 23.12.2026, 00:35 UTC, Hauptsimulation für alle vier Welten bei Größe wie Beispieldaten, s = 13; andere Größen und s = 17 laufen noch.
+- **F1:** Bestes K je Variante (`sim_haupt.csv`): Welt A 1,4 bis 2,9 Prozentpunkte weniger Fehler je Schaden als `festK` (22,7 %), Welt C rund 1 (13,9 %), Welt B höchstens 0,8 (13,6 %) und D höchstens 0,5 (13,4 %), also „gleich“ nach der Regel. Die Zahl der Klassen zählt mehr: 5 feste Klassen sind 4,5 bis 7,9 Punkte schlechter. Beispieldaten: keine Differenz im Best Estimate über 2 Bootstrap-Fehlern (`beispiel_be.csv`), Rückvergleich ohne klaren Nutzen.
 - **F2:** Nachteil vor allem Stabilität: Bei `frei` wechseln 13,9 % der Schäden mit unveränderter Reserve die Klasse, wenn ein Jahr dazukommt, bei `festK` 2,8 % (`beispiel_stabilitaet.csv`).
 - **F3:** (1) Ja, für ein gegebenes Kriterium je Jahr einzeln bestimmbar. (2) Sehr flach: bei 7 Klassen 0,6 bis 1,3 Prozentpunkte, am besten wandern die Grenzen nur halb bis drei Viertel so stark wie der Median; 11 statt 7 Klassen bringen 3 bis 6 Punkte (`optimum.csv`). (3) offen, bis alle Größen gerechnet sind.

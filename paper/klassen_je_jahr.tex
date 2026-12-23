@@ -68,7 +68,42 @@ Bei 7 Klassen und 200 Zeilen kostet das Schätzen 19\,\%, so viel wie Grenzen, d
 
 %%SIMULATION%%
 
-%%BEISPIEL%%
+\section{Beispieldaten}\label{sec:bsp}
+Pools 2014 bis 2023, ohne Sonderschäden, 3\,\% Inflation, $T=50$, Bootstrap über ganze Schäden mit 200 Ziehungen, in denen auch die Grenzen jedes Mal neu bestimmt werden (\texttt{analyse/beispiel.R}).
+
+\textbf{Best Estimate.} Mit festen Grenzen und 7 Klassen sind es 79,1~Mio.\ (Bootstrap-Fehler 7,7) bei $s=13$ und 81,4~Mio.\ (8,6) bei $s=17$. Die Varianten je Jahr weichen davon um $-3,7$ bis $+4,7$~Mio.\ ab ($s=13$) beziehungsweise um $-5,0$ bis $+2,4$~Mio.\ ($s=17$). Keine Differenz erreicht zwei Bootstrap-Fehler, auch nicht bei 11 Klassen; am nächsten kommen gleiches Volumen bei $s=17$ ($-5,0$, Fehler 3,2) und die eigene Taileinteilung bei $s=13$ ($+4,7$, Fehler 3,1). Ob die Sonderschäden in den Pools bleiben, bewegt die Summe mit festen Grenzen ähnlich stark (82,1 statt 79,1 und 84,2 statt 81,4~Mio.).
+
+\textbf{Rückvergleich.} An 16 Stichtagen (2003 bis 2018) sagen wir die Zahlungen der nächsten fünf Jahre voraus, mit Grenzen nur aus Daten bis zum Stichtag. Der Fehler je Schaden (RMSE über alle Schäden) liegt mit festen Grenzen bei 11,2~Mio.\ ($s=13$) und 11,4~Mio.\ ($s=17$). Die Varianten je Jahr verändern ihn um $-0,25$ bis $+0,05$ und um $-0,43$ bis $+0,03$~Mio. Die festen 7 Klassen aus aktuar7 schneiden mit $-0,16$ und $-0,28$ ähnlich ab. Die Stichtage überlappen sich, und fünf Jahre prüfen den Tail kaum. Ein Nutzen ist damit nicht belegt.
+
+\textbf{Stabilität.} Kommt ein Kalenderjahr dazu, ändert sich der Best Estimate je Schaden, und manche Schäden wechseln die Klasse, obwohl ihre Reserve gleich geblieben ist (Tabelle~\ref{tab:stabil}).
+\begin{table}[h]\centering\small\caption{Ein Kalenderjahr mehr in den Pools, 7 Klassen, $s=13$, Mittel über 10 Stichtage, in \%. \glqq Alterung\grqq: Anteil der Schäden, die bei gleicher Reserve und gleicher Einteilung ein Jahr später in einer anderen Klasse stehen.}\label{tab:stabil}
+\begin{tabular}{lrrrr}\toprule & Änderung & Änderung & Klassenwechsel & Klassenwechsel\\ Einteilung & der Summe & je Schaden & durch neue Grenzen & durch Alterung\\\midrule
+feste 7 Klassen aus aktuar7 & 4,6 & 6,2 & 0 & 0\\ feste Grenzen, jährlich neu optimiert & 4,4 & 7,3 & 2,8 & 0\\ dünne Klassen je Jahr zusammengelegt & 4,5 & 7,5 & 7,7 & 8,9\\ eigene Einteilung im Tail & 4,8 & 9,8 & 12,9 & 3,2\\ gleiche Anteile je Jahr & 4,5 & 8,3 & 5,4 & 10,2\\ je Jahr frei & 3,8 & 7,9 & 13,9 & 10,7\\ mit dem Median skaliert & 5,0 & 11,2 & 24,5 & 10,0\\\bottomrule\end{tabular}\end{table}
+
+Die Grenzen selbst schwanken im Bootstrap mit festen Klassen nicht weniger als mit freien: Die Standardabweichung von $\ln$(Grenze) beträgt im Mittel 0,22 bei festen, 0,16 bei einer eigenen Taileinteilung und je nach Jahr 0,11 bis 0,27 bei freien Grenzen. Der Nachteil freier Grenzen liegt darin, dass jedes Jahr seine eigene Schwankung hat und die Einteilungen benachbarter Jahre nicht zusammenpassen.
+
+\textbf{Welcher Welt gleichen die Daten?} Wir messen, wie stark die Zahlung je Euro Reserve mit der Höhe der Reserve fällt (Elastizität, null heißt proportional). In den Beispieldaten ist sie $-0,13$ (Fehler 0,05), in Welt~A $-0,02$, in B $-0,35$ und in C $-0,41$. Kleine Reserven werden in den Daten zudem viel eher geschlossen (Elastizität $-0,53$, Fehler 0,09; Welten A bis D: $-0,04$, $-0,39$, $-0,33$, $-0,02$). Die Daten liegen also zwischen A und B/C. Ob die absolute Höhe (B) oder der Rang im Jahr (C) zählt, lässt sich so nicht unterscheiden.
+
 
 %%REST%%
+
+\section{Grenzen dieser Untersuchung}
+\begin{itemize}\setlength{\itemsep}{0em}
+\item \textbf{Künstliche Welten.} Alle Aussagen über den wahren Fehler hängen an ihnen. Sie sind den Beispieldaten nur grob nachgebildet: Welt~C verschiebt die Reserven im Tail stärker als die Daten, Welt~D gar nicht (\texttt{welten\_lage.csv}).
+\item \textbf{Ein Datensatz.} Bei Beständen mit anderer Verschiebung der Reserven kann die Antwort anders ausfallen.
+\item \textbf{Viele Vergleiche.} Einzelne Treffer nahe der Schwelle zählen nicht, wir deuten nur Muster. Die Regel stand vor der Hauptsimulation fest (\texttt{analyse/plan.md}), allerdings in Kenntnis eines kleinen Probelaufs.
+\item \textbf{Kriterium.} Alle optimierten Grenzen, auch die des Orakels, minimieren den Klassierungsverlust $D$ und nicht den Fehler selbst. Das Orakel ist deshalb nicht immer die beste Variante, und bessere Einteilungen als die hier geprüften sind möglich.
+\item \textbf{Tail.} $T=50$ ist die in den Welten richtige Annahme (außer A\_lang). In echten Daten ist $T$ unbekannt und bewegt den Best Estimate stärker als jede Klasseneinteilung (aktuar7).
+\item \textbf{Nicht gerechnet:} Rückversicherung, Renten, Spätschäden. Funktionen von sicr, die Klassengrenzen aus den Pools lesen, etwa Diagramme, sind mit Klassen je Jahr nicht geprüft.
+\item Text und Code stammen von Claude (KI). Eine Prüfung durch einen Aktuar steht aus.
+\end{itemize}
+
+\section*{Literatur}
+\small\setlength{\parskip}{.2em}
+aktuar7 (2026): \emph{Reserveklassen, Tailbeginn und Tailende in sicr}. \url{https://github.com/56eli/aktuar7}, Stand 090f2eb.\par
+Bally, V., Pagès, G.\ (2003): A quantization algorithm for solving multi-dimensional discrete-time optimal stopping problems. \emph{Bernoulli} 9(6), 1003--1049.\par
+Deutsche Aktuarvereinigung (2025): \emph{Stochastische Einzelschadenreservierung}. Ergebnisbericht des Ausschusses Schadenversicherung, 4.\ Februar 2025.\par
+Fella, G., Gallipoli, G., Pan, J.\ (2019): Markov-chain approximations for life-cycle models. \emph{Review of Economic Dynamics} 34, 183--201.\par
+Murphy, K., McLennan, A.\ (2006): A method for projecting individual large claims. \emph{CAS Forum}, Fall 2006, 205--236.\par
+Skowasch, D.: \emph{sicr: Stochastic Individual Claims Reserving}, R-Paket, Version 1.1.1. \url{https://github.com/dskowasch/sicr}\par
 \end{document}
