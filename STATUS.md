@@ -1,6 +1,6 @@
 # STATUS
 
-**Phase:** P6 (Paper) fast fertig, P7 (Gegenprüfung) folgt. P0 bis P5 erledigt, alle 29 Einstellungen gerechnet. Branch `cl1/klassen-je-jahr`, Draft-PR #2.
+**Phase:** abgeschlossen (P0 bis P7). Branch `cl1/klassen-je-jahr`, Draft-PR #2.
 
 ## Erledigt
 - P0: aktuar7-Test (Stand 090f2eb) läuft, sicr c0ad2ad, z = 1,68.
@@ -8,9 +8,12 @@
 - P3: Welten A7, A, A_lang, B, C, D; Wahrheit gegen Simulation in 30 Fällen |z| < 4 (`welten_wahrheit.csv`); Tabelle aus Abschnitt 2 des Issues reproduziert (`welten_lage.csv`). Plan committet vor der Hauptsimulation.
 - P2: `theorie_*.csv`. P5: `beispiel_*.csv`. Optimum bei bekannter Wahrheit: `optimum.csv`.
 - Literatur nachgeschlagen (DAV 2025, Murphy/McLennan 2006, Fella u. a. 2019, Bally/Pagès 2003, Kemeny/Snell über eine Vorlesung).
+- P4: Hauptsimulation und Sensitivitäten, alle 29 Einstellungen (`sim_haupt.csv`).
+- P6: Paper (12 Seiten), README, Abbildungen, CI.
+- P7: Zahlen im Paper gegen die CSV gehalten und Abweichungen korrigiert, Ausreißerprüfung, unabhängige Prüfung im PR.
 
 ## Nächster Schritt
-PDF aus der CI einchecken, Gegenprüfung (P7), Abschlusskommentar im Issue.
+Keiner. Offen ist nur die Prüfung durch einen Aktuar.
 
 ## Laufende Rechnungen
 Keine.
