@@ -19,7 +19,7 @@
  \item \emph{Für den wahren Fehler: ja, aber sehr flach.} Mit bekannter Wahrheit und 7 Klassen bringt die beste Wanderung der Grenzen 0 bis 1,3 Prozentpunkte. Sie ist nur halb bis drei Viertel so stark wie die des Medians. 11 statt 7 feste Klassen bringen 3 bis 6 Punkte.
  \item \emph{Aus den Daten bestimmbar: kaum.} Von 10 bis 80 neuen Schäden im Jahr gibt es keine Größe, ab der sich je Jahr frei optimierte Grenzen klar auszahlen. Eine eigene Einteilung nur für den Tail leistet ungefähr dasselbe.
  \end{itemize}
-\item \textbf{Was tun?} Bei festen Grenzen bleiben und zuerst die \emph{Anzahl} richtig wählen: bei der Größe der Beispieldaten 11 bis 14 statt 5 oder 7. Wer mehr will, gibt dem Tail eine eigene Einteilung (Abschnitt~\ref{sec:tun}). Grenzen je Jahr frei zu optimieren empfehlen wir nicht.
+\item \textbf{Was tun?} Bei festen Grenzen bleiben und zuerst die \emph{Anzahl} richtig wählen: bei der Größe der Beispieldaten 11 bis 17 statt 5 oder 7. Wer mehr will, gibt dem Tail eine eigene Einteilung (Abschnitt~\ref{sec:tun}). Grenzen je Jahr frei zu optimieren empfehlen wir nicht.
 \end{enumerate}
 Alle Aussagen über den wahren Fehler stammen aus künstlichen Beständen. Welcher davon die Wirklichkeit am besten trifft, lassen die Beispieldaten offen.
 
@@ -93,7 +93,7 @@ Bei 7 Klassen und 200 Zeilen kostet das Schätzen 19\,\%, so viel wie Grenzen, d
 \subsection{Ergebnis bei bester Klassenzahl}\label{sec:erg}
 Tabelle~\ref{tab:haupt} und Abbildung~\ref{fig:haupt} zeigen die Differenz zu den festen Grenzen. Geprüft haben wir elf Einteilungen je Jahr, dazu gleiches Reservevolumen, 5 und 7 feste Klassen und eine Rechnung ohne Klassen (\texttt{sim\_haupt.csv}).
 
-\begin{table}[H]\centering\small\caption{Fehler je Schaden: feste Grenzen in \%, daneben die Differenz in Prozentpunkten, jeweils $s=13$ / $s=17$. Negativ heißt genauer, fett heißt \glqq besser\grqq\ nach der Regel. Bestand: neue Schäden je Jahr, 20 entspricht den Beispieldaten. SE: größter Standardfehler der Zeile.}\label{tab:haupt}
+\begin{table}[htb]\centering\small\caption{Fehler je Schaden: feste Grenzen in \%, daneben die Differenz in Prozentpunkten, jeweils $s=13$ / $s=17$. Negativ heißt genauer, fett heißt \glqq besser\grqq\ nach der Regel. Bestand: neue Schäden je Jahr, 20 entspricht den Beispieldaten. SE: größter Standardfehler der Zeile.}\label{tab:haupt}
 \setlength{\tabcolsep}{2.6pt}\footnotesize\begin{tabular}{lrrrrrrrr}\toprule
 Welt & Bestand & $K$ fest & fest & Tail eigen & gleiche Anteile & frei & Orakel & SE\\\midrule
 A & 10 & 17 / 17 & 29,0 / 30,7 & $\mathbf{-3,2}$ / $-3,6$ & $-2,6$ / $-3,3$ & $-1,9$ / $-3,4$ & $-1,5$ / $-2,1$ & 1,6 / 2,0\\
@@ -195,7 +195,7 @@ Schwerer zu erklären und zu dokumentieren, mehr Spielraum bei der Wahl & Einsch
 \begin{enumerate}\setlength{\itemsep}{.1em}
 \item \textbf{Zuerst die Anzahl.} Feste, optimale Grenzen mit genug Klassen. Auf den Auswahlbeständen lag das Beste bei der Größe der Beispieldaten bei 11 bis 17 Klassen, beim doppelten Bestand bei 14 bis 25 und beim halben uneinheitlich zwischen 9 und 17. Um das Optimum ist die Kurve flach. aktuar7 empfahl für die Beispieldaten 7 Klassen. In den Welten hier sind 7 optimale feste Klassen bei dieser Größe 1,4 bis 4,4 Punkte schlechter als die beste Anzahl. In sicr ist dafür nur \texttt{reserve\_classes} zu ändern.
 \item \textbf{Wenn die Genauigkeit je Schaden wichtig ist,} etwa für die Rückversicherung, eine eigene Einteilung für den Tail. Sie holt den größten Teil des Möglichen, denn dort weicht die Lage der Reserven am stärksten ab und es gibt genug Zeilen. Sie war in keiner Welt schlechter.
-\item \textbf{Nicht empfohlen:} Grenzen je Jahr frei optimieren oder voll mit dem Median wandern lassen. Das bringt nicht mehr als Schritt~2 und kostet Stabilität.
+\item \textbf{Nicht empfohlen:} Grenzen je Jahr frei optimieren oder voll mit dem Median wandern lassen. Das bringt kaum mehr als Schritt~2 und kostet Stabilität.
 \item \textbf{Offenlegen und festhalten.} Den Best Estimate mit und ohne eigene Taileinteilung ausweisen (Beispieldaten, 7 Klassen, $s=13$: $+4,7$~Mio., Bootstrap-Fehler 3,1) und die Grenzen nicht jedes Jahr neu bestimmen. Letzteres ist unsere Einschätzung.
 \end{enumerate}
 \textbf{In sicr 1.1.1.} Das Paket bleibt unverändert, überschrieben werden nur die Klassennummern, und zwar nach \texttt{prepare\_data()} und vor \texttt{generate\_pools()}:
