@@ -1,16 +1,16 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage[utf8]{inputenc}\usepackage[T1]{fontenc}\usepackage{lmodern}\usepackage[ngerman]{babel}
 \usepackage[margin=2.5cm]{geometry}\usepackage{amsmath,amssymb,amsthm,graphicx,booktabs,microtype}
-\usepackage[hidelinks]{hyperref}\usepackage{icomma}
+\usepackage{float}\usepackage[hidelinks]{hyperref}\usepackage{icomma}
 \newtheorem{satz}{Satz}\newcommand{\E}{\mathbb{E}}
-\emergencystretch=3em\setlength{\parskip}{.45em}\setlength{\parindent}{0pt}
+\setlength{\belowcaptionskip}{.5em}\emergencystretch=3em\setlength{\parskip}{.45em}\setlength{\parindent}{0pt}
 \title{Reserveklassen je Abwicklungsjahr in sicr\\[.3em]\large Sinnvoll? Vorteile, Nachteile und die Frage nach dem Optimum}
-\author{}\date{Dezember 2026}
+\author{Claude (KI)}\date{Dezember 2026}
 \begin{document}\maketitle\vspace{-2.5em}
 
 \section*{Antworten in Kürze}
 \begin{enumerate}\setlength{\itemsep}{.25em}
-\item \textbf{Sind Klassen je Jahr sinnvoll?} Möglich sind sie, und der Wechsel der Grenzen verzerrt nicht von sich aus. Der Nutzen ist aber klein und hängt davon ab, wie die Zahlungen von der Reserve abhängen. In künstlichen Beständen von der Größe der Beispieldaten sinkt der Fehler je Schaden gegenüber den besten \emph{festen} Klassen um 1,3 bis 2,9 Prozentpunkte (von rund 23\,\%, Standardfehler 0,5 bis 0,8), wenn Zahlungen proportional zur Reserve sind. Hängen sie an der absoluten Höhe, sind es höchstens 1,0 (von rund 14\,\%, Standardfehler 0,2). %%AUSR1%%
+\item \textbf{Sind Klassen je Jahr sinnvoll?} Möglich sind sie, und der Wechsel der Grenzen verzerrt nicht von sich aus. Der Nutzen ist aber klein und hängt davon ab, wie die Zahlungen von der Reserve abhängen. In künstlichen Beständen von der Größe der Beispieldaten sinkt der Fehler je Schaden gegenüber den besten \emph{festen} Klassen um 1,3 bis 2,9 Prozentpunkte (von rund 23\,\%, Standardfehler 0,5 bis 0,8), wenn Zahlungen proportional zur Reserve sind und die Reserven wie in den Beispieldaten über die Jahre fallen. Hängen sie an der absoluten Höhe, sind es höchstens 1,0 (von rund 14\,\%, Standardfehler 0,2). %%AUSR1%%
  In den Beispieldaten ist kein Nutzen belegt: Der Best Estimate ändert sich um weniger als zwei Bootstrap-Fehler, der Rückvergleich um höchstens 4\,\%.
 \item \textbf{Vorteile und Nachteile?} Dafür spricht: weniger dünn besetzte Klassen, seltener grobe Fehler, bessere Werte für die größten Schäden. Dagegen: Schäden wechseln die Klasse, ohne dass sich ihre Reserve ändert (13,9 statt 2,8\,\% im Jahr bei freien Grenzen), die Grenzen eines Jahres sind aus nur rund 200 Zeilen geschätzt, und sicr sieht das nicht vor. Tabelle~\ref{tab:provor} führt alle Punkte mit Beleg auf.
 \item \textbf{Gibt es ein Optimum?} Die Antwort hängt davon ab, was man meint.
@@ -29,7 +29,7 @@ sicr zieht für jeden Schaden Jahr für Jahr eine Zeile (Zahlung und neue Reserv
 
 Die Idee, die Klassen mitwandern zu lassen, ist nicht neu. Murphy und McLennan (2006) ziehen Entwicklungsfaktoren aus zwei Schichten, gewählt so, \glqq that 80\% of the claims in each development period were in the lower layer, and 20\% in the upper layer\grqq. Ihre Grenze springt dabei zwischen 260 und 680~Tsd.\ und fällt ab Periode~11 auf 120~Tsd. Die DAV-Arbeitsgruppe (2025, Abschnitt 2.4.2) nennt eine \glqq dynamische Klasseneinteilung, die sich mit dem Abwicklungsjahr verändert\grqq, vorstellbar, warnt vor einer \glqq vom Abwicklungsjahr abhängende[n] Parametermatrix\grqq\ und hat den Ansatz \glqq noch nicht getestet\grqq. In anderen Gebieten sind Gitter je Zeitschritt üblich: Fella, Gallipoli und Pan (2019) lassen bei Markov-Näherungen für Lebenszyklusmodelle Zustände und Übergangsmatrix mit dem Alter wechseln, Bally und Pagès (2003) verwenden je Zeitschritt ein eigenes Gitter und verteilen eine feste Gesamtzahl von Punkten auf die Schritte. Eine Untersuchung des Nutzens für die Einzelschadenreservierung haben wir nicht gefunden.
 
-\begin{figure}[h]\centering\includegraphics{abb/abb1.pdf}
+\begin{figure}[htb]\centering\includegraphics{abb/abb1.pdf}
 \caption{Beispieldaten: 7 Klassen, drei Einteilungen (Striche). Blaue Fläche: 5- bis 95-Prozent-Quantil der offenen Reserven, gestrichelt der Median.}\label{fig:lage}\end{figure}
 
 \textbf{Maßstab.} \emph{Fehler je Schaden} ist die Summe der absoluten Fehler aller Schäden gegen den wahren Best Estimate, in Prozent davon. Daneben betrachten wir die Summe und die größten 10\,\% der Schäden. Gegner ist immer die beste \emph{feste} Einteilung: optimale Grenzen nach \texttt{classes\_optimal()} aus aktuar7 und die Anzahl~$K$ mit dem kleinsten Fehler.
@@ -70,7 +70,7 @@ In den Beispieldaten liegt $K_d$ (mit $c=1$) vor dem Tail zwischen 6,2 und 7,9, 
 \subsection{Der Preis der Freiheit}\label{sec:preis}
 Feste Grenzen schätzt man aus allen Zeilen, freie aus den rund 200 eines Jahres. Nahe am Optimum wächst $D$ quadratisch mit dem Fehler der Grenzen. Man erwartet deshalb einen Mehrverlust, der etwa wie $1/n$ fällt; bewiesen haben wir das nicht, nur nachgerechnet (Tabelle~\ref{tab:preis}).
 
-\begin{table}[h]\centering\small\caption{Mehrverlust $D$ in \% gegenüber den besten Grenzen, Reserven lognormal mit Streuung 1,1. Links: Grenzen aus $n$ Zeilen geschätzt (je 200 Ziehungen). Rechts: richtige Form, aber alle Grenzen um den Faktor $\varphi$ zu hoch oder zu niedrig.}\label{tab:preis}
+\begin{table}[H]\centering\small\caption{Mehrverlust $D$ in \% gegenüber den besten Grenzen, Reserven lognormal mit Streuung 1,1. Links: Grenzen aus $n$ Zeilen geschätzt (je 200 Ziehungen). Rechts: richtige Form, aber alle Grenzen um den Faktor $\varphi$ zu hoch oder zu niedrig.}\label{tab:preis}
 \begin{tabular}{lrrrrr@{\hspace{2.5em}}rrrr}\toprule
  & \multicolumn{5}{c}{geschätzt aus $n$ Zeilen} & \multicolumn{4}{c}{verschoben um $\varphi$}\\
 Klassen & 100 & 200 & 400 & 800 & 1\,600 & 1,25 & 1,5 & 2 & 3\\\midrule
@@ -86,16 +86,16 @@ Bei 7 Klassen und 200 Zeilen kostet das Schätzen 19\,\%, so viel wie Grenzen, d
 \item \textbf{A, proportional:} Zahlung und Abbau sind im Mittel proportional zur Reserve, wie in aktuar7. Die Reserven fallen über die Jahre wie in den Beispieldaten.
 \item \textbf{B, absolute Höhe:} Kleine Reserven zahlen je Euro mehr und schließen eher. Es zählt die Höhe in Euro, unabhängig vom Jahr. Das spricht für feste Grenzen.
 \item \textbf{C, Rang:} Dasselbe, aber es zählt der Rang unter den offenen Schäden des Jahres. Das spricht für Klassen je Jahr.
-\item \textbf{D, gleiche Lage:} Proportional, die Reserven verschieben sich nicht. Klassen je Jahr dürften hier nichts bringen (Kontrolle).
+\item \textbf{D, gleiche Lage:} Zahlungen proportional, aber die Reserven kehren zu einem festen Niveau zurück und sind in jedem Jahr gleich verteilt. Klassen je Jahr dürften hier nichts bringen (Kontrolle).
 \end{itemize}
 \textbf{Regel.} Hypothesen, Maß und Regel standen vor der Hauptsimulation fest (\texttt{analyse/plan.md}). \emph{Besser} heißt: mindestens 1~Prozentpunkt weniger Fehler je Schaden als die festen Grenzen \emph{und} mindestens 2~Standardfehler, gepaart auf denselben Beständen. Jede Variante bekommt ihr bestes~$K$, gewählt auf 30 anderen Beständen. Ausgewertet wird auf 200 Beständen je Einstellung.
 
 \subsection{Ergebnis bei bester Klassenzahl}\label{sec:erg}
 Tabelle~\ref{tab:haupt} und Abbildung~\ref{fig:haupt} zeigen die Differenz zu den festen Grenzen. Geprüft haben wir elf Einteilungen je Jahr, dazu gleiches Reservevolumen, 5 und 7 feste Klassen und eine Rechnung ohne Klassen (\texttt{sim\_haupt.csv}).
 
-\begin{table}[h]\centering\small\caption{Fehler je Schaden: feste Grenzen in \%, daneben die Differenz in Prozentpunkten, jeweils $s=13$ / $s=17$. Negativ heißt genauer, fett heißt \glqq besser\grqq\ nach der Regel. Bestand: neue Schäden je Jahr, 20 entspricht den Beispieldaten. SE: größter Standardfehler der Zeile.}\label{tab:haupt}
-\setlength{\tabcolsep}{4pt}\begin{tabular}{lrrrrrrrr}\toprule
-Welt & Bestand & $K$ fest & feste Grenzen & Tail eigen & gleiche Anteile & frei & Orakel & SE\\\midrule
+\begin{table}[H]\centering\small\caption{Fehler je Schaden: feste Grenzen in \%, daneben die Differenz in Prozentpunkten, jeweils $s=13$ / $s=17$. Negativ heißt genauer, fett heißt \glqq besser\grqq\ nach der Regel. Bestand: neue Schäden je Jahr, 20 entspricht den Beispieldaten. SE: größter Standardfehler der Zeile.}\label{tab:haupt}
+\setlength{\tabcolsep}{2.6pt}\footnotesize\begin{tabular}{lrrrrrrrr}\toprule
+Welt & Bestand & $K$ fest & fest & Tail eigen & gleiche Anteile & frei & Orakel & SE\\\midrule
 A & 10 & 17 / 17 & 29,0 / 30,7 & $\mathbf{-3,2}$ / $-3,6$ & $-2,6$ / $-3,3$ & $-1,9$ / $-3,4$ & $-1,5$ / $-2,1$ & 1,6 / 2,0\\
 A & 20 & 11 / 11 & 22,7 / 22,9 & $\mathbf{-2,4}$ / $\mathbf{-2,2}$ & $\mathbf{-2,9}$ / $\mathbf{-2,2}$ & $-1,4$ / $\mathbf{-2,1}$ & $\mathbf{-1,4}$ / $-1,3$ & 0,8 / 0,7\\
 A & 40 & 25 / 25 & 16,4 / 19,7 & $-0,6$ / $-3,6$ & $-0,5$ / $-3,2$ & $-0,5$ / $-2,6$ & $0,4$ / $-2,6$ & 0,4 / 1,9\\
@@ -112,14 +112,15 @@ D & 40 & 25 / 25 & 10,5 / 11,1 & $-0,4$ / $-0,3$ & $-0,6$ / $-0,8$ & $-0,5$ / $-
 \bottomrule\end{tabular}\end{table}
 
 \begin{itemize}\setlength{\itemsep}{0em}
-\item \textbf{A:} Klassen je Jahr sind genauer, bei der Größe der Beispieldaten um 1,3 bis 2,9 Punkte. Beim doppelten Bestand und $s=13$ bleiben höchstens 0,9, beim vierfachen höchstens 1,0. Mit mehr Schäden tragen auch feste Grenzen mehr Klassen, der Vorsprung schrumpft.
+\item \textbf{A:} Klassen je Jahr sind genauer, bei der Größe der Beispieldaten um 1,3 bis 2,9 Punkte. Beim doppelten Bestand und $s=13$ bleiben höchstens 0,9, beim vierfachen höchstens 1,0: Mit mehr Schäden tragen auch feste Grenzen mehr Klassen. Beim doppelten Bestand und $s=17$ sind es 2,3 bis 3,6, aber mit Standardfehlern von 1,6 bis 1,9. %%A4017%%
+
 \item \textbf{B:} Obwohl die Welt für feste Grenzen gebaut ist, schaden Klassen je Jahr nicht. Beim halben Bestand sind sie 0,9 bis 1,6 Punkte genauer, bei der Größe der Beispieldaten 0,2 bis 1,0.
 \item \textbf{C:} Ausgerechnet hier, wo der Rang im Jahr zählt, bleibt wenig. Die 1,8 bis 2,5 Punkte beim halben Bestand und $s=17$ sind überwiegend ein Fehlgriff bei der Klassenzahl: Auf den 30 Auswahlbeständen gewannen 17 feste Klassen, auf den Auswertungsbeständen sind sie mit 18,0\,\% schlechter als 7 feste (16,7\,\%).
 \item \textbf{D:} Kein Unterschied, wie erwartet. Einer von 66 Vergleichen erreicht die Schwelle.
 \end{itemize}
 Von den elf Einteilungen je Jahr war in den Welten A bis D keine irgendwo \glqq schlechter\grqq. Gleiches Reservevolumen je Klasse war es mehrfach (B und C, bis 2,3 Punkte). 5 feste Klassen sind 1,8 bis 12,7 Punkte schlechter als die beste feste Anzahl. \textbf{Die Zahl der Klassen zählt also mehr als ihre Wanderung.}
 
-\begin{figure}[h]\centering\includegraphics{abb/abb2.pdf}
+\begin{figure}[htb]\centering\includegraphics{abb/abb2.pdf}
 \caption{Differenz zu den festen Grenzen mit Intervall von $\pm2$ Standardfehlern. Grau: weniger als 1 Prozentpunkt.}\label{fig:haupt}\end{figure}
 
 \textbf{Einzelne Bestände.} %%AUSR%%
@@ -128,20 +129,20 @@ Von den elf Einteilungen je Jahr war in den Welten A bis D keine irgendwo \glqq 
 
 \textbf{Gleiche Zahl genutzter Pools.} Feste Grenzen nutzen bei gleichem $K$ weniger Pools, weil manche leer bleiben. Bei gleicher Poolzahl (Abbildung~\ref{fig:pools}) ist der Vorsprung in A bis C mit wenigen Pools groß. Ab 120 Pools beträgt er mit eigener Taileinteilung im Mittel 0,9 (A), 0,2 (B), $-0,1$ (C) und 0,4 Punkte (D), mit freien Grenzen $-0,5$, 0,5, 0,5 und 1,0. Diese Kurven beruhen auf nur 30 Beständen.
 
-\begin{figure}[h]\centering\includegraphics{abb/abb4.pdf}
+\begin{figure}[htb]\centering\includegraphics{abb/abb4.pdf}
 \caption{Fehler je Schaden über der Zahl genutzter Pools, Bestand wie Beispieldaten, $s=13$, 30 Auswahlbestände.}\label{fig:pools}\end{figure}
 
 \textbf{Summe und große Schäden.} Der Fehler der Summe ändert sich meist nicht messbar, wie Satz~\ref{s:summe} erwarten lässt. In 9 von 319 Vergleichen sinkt er um mindestens 1 Punkt und 2 Standardfehler, nie steigt er so stark. Deutlicher ist der Gewinn bei den größten 10\,\% der Schäden: Bei der Größe der Beispieldaten und $s=17$ sinkt ihr RMSE mit eigener Taileinteilung in A von 23,6 auf 15,9\,\%, in B von 15,1 auf 12,1\,\%, in C von 8,8 auf 8,5\,\% und in D von 18,5 auf 17,3\,\%.
 
 \textbf{Weitere Prüfungen} (Größe wie Beispieldaten):
 \begin{itemize}\setlength{\itemsep}{0em}
-\item \emph{Mindestbesetzung} 20 statt 5 Zeilen je Klasse und Jahr (7 Klassen, $s=13$): In A werden die meisten Einteilungen je Jahr dadurch 1,9 bis 5,3 Punkte schlechter als feste Grenzen. Freie Grenzen bleiben vorn, ebenso die eigene Taileinteilung, die ohnehin immer mindestens 20 Zeilen verlangt. Wie leere Pools behandelt werden, macht höchstens rund 0,01 Punkte aus.
+\item \emph{Mindestbesetzung} 20 statt 5 Zeilen je Klasse und Jahr (7 Klassen, $s=13$): In A werden die meisten Einteilungen je Jahr dadurch 1,9 bis 5,3 Punkte schlechter als feste Grenzen. Die eigene Taileinteilung, die ohnehin immer mindestens 20 Zeilen verlangt, bleibt vorn (2,9 Punkte, Standardfehler 0,9), freie Grenzen liegen nicht mehr sicher vorn (1,2, Standardfehler 0,9). Wie leere Pools behandelt werden, macht höchstens rund 0,01 Punkte aus.
 \item \emph{Welt aus aktuar7} (zu starke Streuung im Tail): bei $s=13$ 0,5 bis 2,3 Punkte genauer, bei $s=17$ zwischen 1,1 besser und 0,6 schlechter.
 \item \emph{Zahlungen über Jahr 50 hinaus:} Der Fehler steigt auf 38\,\%, die Differenzen streuen mit Standardfehlern bis 2,6 Punkten. Eine Aussage über Klassen ist dort nicht möglich.
-\item \emph{Ganz ohne Klassen} (Zahlungsquote je Jahr mal Reserve): in A 7,6 bis 19,5 Punkte besser, denn dort stimmt genau dieses Modell. In B, C und D 7,5 bis 24,0 Punkte schlechter. Klassen sind also der Preis dafür, dass man die Form der Abhängigkeit nicht kennt.
+\item \emph{Ganz ohne Klassen} (Zahlungsquote je Jahr mal Reserve): in A 7,6 bis 19,5 Punkte besser, denn dort stimmt genau dieses Modell. In B, C und D 7,5 bis 24,0 Punkte schlechter, auch in D, weil Reserven dort zu ihrem Niveau zurückkehren und der Best Estimate deshalb nicht proportional zur Reserve ist. Klassen sind also der Preis dafür, dass man die Form der Abhängigkeit nicht kennt.
 \end{itemize}
 
-\textbf{Hypothesen.} H1 (kleiner Vorteil in A und C) gilt für A, für C nicht belastbar. H2 (kein Vorteil in B und D) gilt für D, für B nicht beim halben Bestand. H3 (ein großer Teil kommt vom Zusammenlegen dünner Klassen) gilt bei bester Klassenzahl: rund die Hälfte in A, das meiste in B, C und D. Bei 7 Klassen gilt sie nicht. H4 (Abstand zum Orakel kleiner als der von 5 Klassen zur besten Anzahl) gilt in allen Einstellungen. H5 (Summe unverändert) gilt bis auf die 9 genannten Fälle.
+\textbf{Hypothesen.} H1 (kleiner Vorteil in A und C) gilt für A, für C nicht belastbar. H2 (kein Vorteil in B und D) gilt für D, für B nicht beim halben Bestand. H3 (ein großer Teil kommt vom Zusammenlegen dünner Klassen) gilt bei bester Klassenzahl: in A gut die Hälfte, in B, C und D praktisch der ganze Unterschied. Bei 7 Klassen gilt sie nicht. H4 (Abstand zum Orakel kleiner als der von 5 Klassen zur besten Anzahl) gilt in allen Einstellungen. H5 (Summe unverändert) gilt bis auf die 9 genannten Fälle.
 
 \textbf{Genauigkeit.} Der Standardfehler der Differenz liegt in A beim halben Bestand (1,4 bis 2,0), in A beim doppelten Bestand und $s=17$ (1,6 bis 1,9) und in B beim doppelten Bestand und $s=13$ (0,8) deutlich über den angestrebten 0,5 Punkten. Diese Zeilen sind nur grob zu lesen.
 
@@ -149,7 +150,7 @@ Von den elf Einteilungen je Jahr war in den Welten A bis D keine irgendwo \glqq 
 \subsection{Wie flach ist das Optimum, wenn man die Wahrheit kennt?}\label{sec:flach}
 Mit einem sehr großen Bestand (1\,500 statt 20 neue Schäden je Jahr) fällt der Schätzfehler fast weg. Wir lassen die Grenzen mit dem Anteil~$\theta$ der Medianverschiebung wandern: $\theta=0$ heißt fest, $\theta=1$ voll mit dem Median (Abbildung~\ref{fig:theta}). Bei 7 Klassen liegt das beste geprüfte $\theta$ in A und C bei 0,5, in B bei 0,75. Der Gewinn gegenüber festen Grenzen beträgt 0,6 (A), 1,3 (B) und 0,9 (C) Prozentpunkte. In D ist er null. Wandern die Grenzen voll mit, ist das in A und C sogar etwas schlechter als fest. \textbf{Das Optimum existiert, ist aber flach.} Mehr bringt die Anzahl: 11 statt 7 feste Klassen senken den Fehler um 3 bis 6 Punkte (A von 20,8 auf 14,6\,\%, B von 11,1 auf 7,4\,\%, C von 11,3 auf 8,5\,\%, D von 11,5 auf 7,7\,\%).
 
-\begin{figure}[h]\centering\includegraphics{abb/abb3.pdf}
+\begin{figure}[htb]\centering\includegraphics{abb/abb3.pdf}
 \caption{Fehler je Schaden bei fast unbegrenztem Bestand, $s=13$. $\theta$ gibt an, wie stark die Grenzen mit dem Median des Jahres wandern.}\label{fig:theta}\end{figure}
 
 
@@ -161,7 +162,7 @@ Pools 2014 bis 2023, ohne Sonderschäden, 3\,\% Inflation, $T=50$, Bootstrap üb
 \textbf{Rückvergleich.} An 16 Stichtagen (2003 bis 2018) sagen wir die Zahlungen der nächsten fünf Jahre voraus, mit Grenzen nur aus Daten bis zum Stichtag. Der Fehler je Schaden (RMSE über alle Schäden) liegt mit festen Grenzen bei 11,2~Mio.\ ($s=13$) und 11,4~Mio.\ ($s=17$). Die Varianten je Jahr verändern ihn um $-0,25$ bis $+0,05$ und um $-0,43$ bis $+0,03$~Mio. Die festen 7 Klassen aus aktuar7 schneiden mit $-0,16$ und $-0,28$ ähnlich ab. Die Stichtage überlappen sich, und fünf Jahre prüfen den Tail kaum. Ein Nutzen ist damit nicht belegt.
 
 \textbf{Stabilität.} Kommt ein Kalenderjahr dazu, ändert sich der Best Estimate je Schaden, und manche Schäden wechseln die Klasse, obwohl ihre Reserve gleich geblieben ist (Tabelle~\ref{tab:stabil}).
-\begin{table}[h]\centering\small\caption{Ein Kalenderjahr mehr in den Pools, 7 Klassen, $s=13$, Mittel über 10 Stichtage, in \%. \glqq Alterung\grqq: Anteil der Schäden, die bei gleicher Reserve und gleicher Einteilung ein Jahr später in einer anderen Klasse stehen.}\label{tab:stabil}
+\begin{table}[H]\centering\small\caption{Ein Kalenderjahr mehr in den Pools, 7 Klassen, $s=13$, Mittel über 10 Stichtage, in \%. \glqq Alterung\grqq: Anteil der Schäden, die bei gleicher Reserve und gleicher Einteilung ein Jahr später in einer anderen Klasse stehen.}\label{tab:stabil}
 \begin{tabular}{lrrrr}\toprule & \multicolumn{2}{c}{Änderung} & \multicolumn{2}{c}{Klassenwechsel durch}\\ Einteilung & Summe & je Schaden & neue Grenzen & Alterung\\\midrule
 feste 7 Klassen aus aktuar7 & 4,6 & 6,2 & 0 & 0\\ feste Grenzen, jährlich neu optimiert & 4,4 & 7,3 & 2,8 & 0\\ dünne Klassen je Jahr zusammengelegt & 4,5 & 7,5 & 7,7 & 8,9\\ eigene Einteilung im Tail & 4,8 & 9,8 & 12,9 & 3,2\\ gleiche Anteile je Jahr & 4,5 & 8,3 & 5,4 & 10,2\\ je Jahr frei & 3,8 & 7,9 & 13,9 & 10,7\\ mit dem Median skaliert & 5,0 & 11,2 & 24,5 & 10,0\\\bottomrule\end{tabular}\end{table}
 
@@ -171,10 +172,11 @@ Die Grenzen selbst schwanken im Bootstrap mit festen Klassen nicht weniger als m
 
 
 \section{Vorteile und Nachteile}
-\begin{table}[h]\centering\small\caption{Klassen je Jahr gegenüber festen Grenzen.}\label{tab:provor}
+Tabelle~\ref{tab:provor} nennt zu jedem Punkt, worauf er beruht.
+\begin{table}[H]\centering\small\caption{Klassen je Jahr gegenüber festen Grenzen.}\label{tab:provor}
 \begin{tabular}{p{.60\textwidth}p{.34\textwidth}}\toprule
 \textbf{Dafür} & Beleg\\\midrule
-Genauer je Schaden, wenn Zahlungen proportional zur Reserve sind: 1,3 bis 2,9 Punkte bei der Größe der Beispieldaten & Simulation, Tabelle~\ref{tab:haupt}\\
+Genauer je Schaden, wenn Zahlungen proportional zur Reserve sind und die Reserven fallen: 1,3 bis 2,9 Punkte bei der Größe der Beispieldaten & Simulation, Tabelle~\ref{tab:haupt}\\
 Größte 10\,\% der Schäden genauer, vor allem in A und B & Simulation, Abschnitt~\ref{sec:erg}\\
 Schutz vor seltenen groben Fehlern in dünn besetzten Klassen & Simulation, nachträgliche Prüfung\\
 Der Wechsel der Grenzen verzerrt nicht von sich aus & Satz~\ref{s:bruch}\\
