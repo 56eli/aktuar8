@@ -111,12 +111,18 @@ zusammenlegen <- function(g, r, min_n) {
 }
 
 # Dünne Jahre bekommen die Einteilung des nächstgelegenen Jahres mit genug Zeilen (bei Gleichstand des früheren); die Mindestbesetzung gilt in ihnen nicht.
-# Sonst blieben ihnen nur eine oder zwei Klassen, und kleine und große Schäden bekämen dort fast denselben Best Estimate. Dünn heißt: weniger als
-# 35 offene Zeilen (bei min_n = 5 reichen sie nicht für 7 Klassen) oder weniger als 2 * min_n. Erreicht kein Jahr die Schwelle, gilt die Einteilung des
-# vollsten Jahres. g = Einteilungen der Jahre 2..s, n = offene Zeilen je Jahr
-duenne_jahre <- function(g, n, min_n) {
-   voll <- which(n >= min(max(35, 2 * min_n), max(n, 1)))
+# Sonst blieben ihnen nur wenige Klassen, und kleine und große Schäden bekämen dort fast denselben Best Estimate. Dünn heißt: weniger offene Zeilen als
+# 35 (bei min_n = 5 reichen sie nicht für 7 Klassen), als 2 * min_n oder als die Hälfte des Medians der Jahre vor dem Tail. Die letzte Bedingung verhindert,
+# dass ein Jahr knapp über der festen Schwelle schlechter dasteht als knapp darunter; für Blöcke aus mehreren Jahren gilt sie nicht, sie sind verschieden lang.
+# Erreicht kein Jahr die Schwelle, gilt die Einteilung des vollsten. Bleibt so für alle Jahre nur eine Einteilung übrig, kommt eine Warnung.
+# g = Einteilungen der Jahre 2..s, n = offene Zeilen je Jahr, block = Nummer des Blocks je Jahr (es zählen die Zeilen des ganzen Blocks)
+duenne_jahre <- function(g, n, min_n, block = seq_along(n)) {
+   n <- ave(as.numeric(n), block, FUN = sum)
+   schwelle <- max(35, 2 * min_n, if (!anyDuplicated(block)) median(n[-length(n)]) / 2)
+   voll <- which(n >= min(schwelle, max(n, 1)))
    if (length(voll)) for (y in setdiff(seq_along(n), voll)) g[[y]] <- g[[voll[which.min(abs(voll - y))]]]
+   if (length(unique(block[voll])) == 1 && length(unique(block)) > 1)
+      warning("zu wenige offene Zeilen für Klassen je Jahr: Die Einteilung von Jahr ", paste(unique(range(voll + 1L)), collapse = " bis "), " gilt für alle Jahre")
    g
 }
 
@@ -199,7 +205,7 @@ klassen_volumen <- function(rows, K, s, end_of_tail, min_n = 5) {
 klassen_block <- function(rows, K, s, end_of_tail, bloecke, min_n = 5) {
    rj <- reserven_je_jahr(rows, s, end_of_tail); b <- findInterval(2:s, bloecke, left.open = TRUE) + 1L
    je <- lapply(split(rj, b), function(l) nimm(optimale_grenzen(unlist(l), K, .5, min_n), K))
-   c(list(NULL), duenne_jahre(unname(je[b]), ave(lengths(rj), b, FUN = sum), min_n))       # es zählen die Zeilen des ganzen Blocks
+   c(list(NULL), duenne_jahre(unname(je[b]), lengths(rj), min_n, b))
 }
 
 #' Freie Grenzen, über Nachbarjahre gemittelt und zur festen Einteilung geschrumpft (alles in ln der Grenzen)
