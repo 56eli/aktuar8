@@ -1,6 +1,6 @@
 # STATUS
 
-**Phase:** P4 läuft (Hauptsimulation; Größe 20 fertig, Größe 10 läuft, dann 40, A7, A_lang, A 80). P0 bis P3 und P5 erledigt. Branch `cl1/klassen-je-jahr`.
+**Phase:** P6 (Paper) fast fertig, P7 (Gegenprüfung) folgt. P0 bis P5 erledigt, alle 29 Einstellungen gerechnet. Branch `cl1/klassen-je-jahr`, Draft-PR #2.
 
 ## Erledigt
 - P0: aktuar7-Test (Stand 090f2eb) läuft, sicr c0ad2ad, z = 1,68.
@@ -10,10 +10,10 @@
 - Literatur nachgeschlagen (DAV 2025, Murphy/McLennan 2006, Fella u. a. 2019, Bally/Pagès 2003, Kemeny/Snell über eine Vorlesung).
 
 ## Nächster Schritt
-Paper: Abschnitte Simulation, Vor- und Nachteile, Empfehlung und Seite 1 fehlen noch (Platzhalter `%%…%%`), README ebenso. Nach den Teilen `eval_*`: `sim_sens.R`, `auswertung.R`, `abbildungen.R`, dann Draft-PR und Gegenprüfung.
+Ausreißerprüfung ins Paper (Platzhalter `%%AUSR1%%`, `%%AUSR%%`, `%%A4017%%`) und ihre Laufzeit in die README (`%%T_AUSR%%`), PDF aus der CI einchecken, dann Gegenprüfung.
 
 ## Laufende Rechnungen
-`sh analyse/sim_alle.sh`, Teile in `analyse/ergebnisse/teile/`.
+`KERNE=2 Rscript analyse/ausreisser.R`: Teile `ausr_*`, `schl_*` in `analyse/ergebnisse/teile/`, 24 Einstellungen. Vorhandene werden übersprungen, ein Neustart kostet also nur die offene Einstellung.
 
 ## Entscheidungen
 - Rechnung auf br1 statt im Cloud-Container (Entscheidung des Auftraggebers).
@@ -25,10 +25,8 @@ Paper: Abschnitte Simulation, Vor- und Nachteile, Empfehlung und Seite 1 fehlen 
 - Nichts.
 
 ## Vorläufige Antwort
-Stand 23.12.2026, 00:35 UTC, Hauptsimulation für alle vier Welten bei Größe wie Beispieldaten, s = 13; andere Größen und s = 17 laufen noch.
-- **F1:** Bestes K je Variante (`sim_haupt.csv`): Welt A 1,4 bis 2,9 Prozentpunkte weniger Fehler je Schaden als `festK` (22,7 %), Welt C rund 1 (13,9 %), Welt B höchstens 0,8 (13,6 %) und D höchstens 0,5 (13,4 %), also „gleich“ nach der Regel. Die Zahl der Klassen zählt mehr: 5 feste Klassen sind 4,5 bis 7,9 Punkte schlechter. Beispieldaten: keine Differenz im Best Estimate über 2 Bootstrap-Fehlern (`beispiel_be.csv`), Rückvergleich ohne klaren Nutzen.
-  s = 17 bestätigt A (1,3 bis 2,8 Punkte); in B, C und D ist nichts „besser“ (C 0,1 schlechter bis 0,5).
-  **Ausreißer** (`ausreisser.csv`, s = 13, nachträgliche Prüfung): Der Vorsprung in C hängt an einem Bestand von 200 (Seed 1091: `festK` 116 %, Varianten 23 bis 26 %); ohne die zwei extremsten Bestände höchstens 0,4. In A bleiben ohne die zehn extremsten 1,3 bis 1,7 Punkte. Teil des Nutzens ist also Schutz vor seltenen groben Fehlern fester Grenzen in dünnen Klassen.
-  Sensitivitäten (`sim_sens.csv`): Mindestbesetzung 20 statt 5 verschlechtert fast alle Varianten außer `frei` und `tail`; leere Pools nach Mitte oder Nummer: höchstens 0,01 Punkte Unterschied.
-- **F2:** Nachteil vor allem Stabilität: Bei `frei` wechseln 13,9 % der Schäden mit unveränderter Reserve die Klasse, wenn ein Jahr dazukommt, bei `festK` 2,8 % (`beispiel_stabilitaet.csv`).
-- **F3:** (1) Ja, für ein gegebenes Kriterium je Jahr einzeln bestimmbar. (2) Sehr flach: bei 7 Klassen 0,6 bis 1,3 Prozentpunkte, am besten wandern die Grenzen nur halb bis drei Viertel so stark wie der Median; 11 statt 7 Klassen bringen 3 bis 6 Punkte (`optimum.csv`). (3) offen, bis alle Größen gerechnet sind.
+Alle 29 Einstellungen, elf Einteilungen je Jahr gegen die besten festen Grenzen, bestes K je Variante (`sim_haupt.csv`). Bestand 20 = Größe der Beispieldaten.
+- **F1:** Bestand 20: A 1,3 bis 2,9 Prozentpunkte weniger Fehler je Schaden (von rund 23 %), B 0,2 bis 1,0, D 0 bis 0,5. C bei s = 13 0,7 bis 1,1, bei s = 17 höchstens 0,5. Nirgends in A bis D „schlechter“. Zahl der Klassen zählt mehr: 5 feste Klassen sind 1,8 bis 12,7 Punkte schlechter. Beispieldaten: kein belegter Nutzen.
+- **Ausreißer** (nachträgliche Prüfung, bisher nur Bestand 20, s = 13): Der Vorsprung in C hängt an einem Bestand von 200 (Seed 1091), in A nicht. Offen: B 40 bei s = 13 und A 40 bei s = 17.
+- **F2:** Nachteil vor allem Stabilität: Bei freien Grenzen wechseln 13,9 % der Schäden mit unveränderter Reserve die Klasse, wenn ein Jahr dazukommt, bei festen 2,8 %.
+- **F3:** Für ein Kriterium ja, je Jahr einzeln berechenbar. Für den wahren Fehler ja, aber flach (7 Klassen: 0 bis 1,3 Punkte; 11 statt 7 Klassen: 3 bis 6). Aus den Daten kaum bestimmbar: Von 10 bis 80 neuen Schäden im Jahr zahlt sich freies Optimieren nie klar aus.
